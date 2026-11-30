@@ -1,0 +1,374 @@
+{
+ "eval": {
+  "3": [
+   {
+    "model": "final_v3_nested_ensemble",
+    "k": 3,
+    "n": 396,
+    "n_pos": 63,
+    "auc": 0.868,
+    "ap_ref": 0.6285,
+    "ap_grid_mean": 0.5973,
+    "brier": 0.0933,
+    "accuracy_at_0.5": 0.8788,
+    "balanced_acc": 0.7924
+   },
+   {
+    "model": "final_blend_v1",
+    "k": 3,
+    "n": 396,
+    "n_pos": 63,
+    "auc": 0.8726,
+    "ap_ref": 0.6707,
+    "ap_grid_mean": 0.6076,
+    "brier": 0.0881,
+    "accuracy_at_0.5": 0.8864,
+    "balanced_acc": 0.8138
+   },
+   {
+    "model": "panel_ar",
+    "k": 3,
+    "n": 396,
+    "n_pos": 63,
+    "auc": 0.8679,
+    "ap_ref": 0.6414,
+    "ap_grid_mean": 0.629,
+    "brier": 0.0925,
+    "accuracy_at_0.5": 0.8763,
+    "balanced_acc": 0.7984
+   },
+   {
+    "model": "szabo_huberman",
+    "k": 3,
+    "n": 396,
+    "n_pos": 63,
+    "auc": 0.8643,
+    "ap_ref": 0.6537,
+    "ap_grid_mean": 0.6057,
+    "brier": 0.0888,
+    "accuracy_at_0.5": 0.8813,
+    "balanced_acc": 0.8052
+   },
+   {
+    "model": "hgb_v1",
+    "k": 3,
+    "n": 396,
+    "n_pos": 63,
+    "auc": 0.8274,
+    "ap_ref": 0.576,
+    "ap_grid_mean": 0.5474,
+    "brier": 0.0952,
+    "accuracy_at_0.5": 0.8788,
+    "balanced_acc": 0.7812
+   }
+  ],
+  "6": [
+   {
+    "model": "final_v3_nested_ensemble",
+    "k": 6,
+    "n": 396,
+    "n_pos": 58,
+    "auc": 0.9305,
+    "ap_ref": 0.7291,
+    "ap_grid_mean": 0.717,
+    "brier": 0.0692,
+    "accuracy_at_0.5": 0.9091,
+    "balanced_acc": 0.8324
+   },
+   {
+    "model": "final_blend_v1",
+    "k": 6,
+    "n": 396,
+    "n_pos": 58,
+    "auc": 0.9286,
+    "ap_ref": 0.7179,
+    "ap_grid_mean": 0.6885,
+    "brier": 0.069,
+    "accuracy_at_0.5": 0.904,
+    "balanced_acc": 0.825
+   },
+   {
+    "model": "panel_ar",
+    "k": 6,
+    "n": 396,
+    "n_pos": 58,
+    "auc": 0.9238,
+    "ap_ref": 0.6812,
+    "ap_grid_mean": 0.664,
+    "brier": 0.0714,
+    "accuracy_at_0.5": 0.9091,
+    "balanced_acc": 0.8408
+   },
+   {
+    "model": "szabo_huberman",
+    "k": 6,
+    "n": 396,
+    "n_pos": 58,
+    "auc": 0.9223,
+    "ap_ref": 0.6623,
+    "ap_grid_mean": 0.6445,
+    "brier": 0.0729,
+    "accuracy_at_0.5": 0.904,
+    "balanced_acc": 0.8312
+   },
+   {
+    "model": "hgb_v1",
+    "k": 6,
+    "n": 396,
+    "n_pos": 58,
+    "auc": 0.902,
+    "ap_ref": 0.7161,
+    "ap_grid_mean": 0.6951,
+    "brier": 0.0657,
+    "accuracy_at_0.5": 0.9192,
+    "balanced_acc": 0.845
+   }
+  ]
+ },
+ "bands": {
+  "3": [
+   {
+    "split": "chosen_on_2021_2023",
+    "n": 296,
+    "t_lo": 0.1007,
+    "t_hi": 0.5297,
+    "coverage": 0.7027,
+    "confident_accuracy": 0.9327,
+    "n_likely_fail": 177,
+    "fail_npv": 0.9548,
+    "n_likely_success": 31,
+    "success_precision": 0.8065,
+    "successes_caught": 0.463,
+    "n_uncertain": 88,
+    "uncertain_success_rate": 0.2386
+   },
+   {
+    "split": "test_2024_unseen",
+    "n": 100,
+    "t_lo": 0.1007,
+    "t_hi": 0.5297,
+    "coverage": 0.71,
+    "confident_accuracy": 0.9155,
+    "n_likely_fail": 62,
+    "fail_npv": 0.9839,
+    "n_likely_success": 9,
+    "success_precision": 0.4444,
+    "successes_caught": 0.4444,
+    "n_uncertain": 29,
+    "uncertain_success_rate": 0.1379
+   },
+   {
+    "split": "production_all_folds",
+    "n": 396,
+    "t_lo": 0.2789,
+    "t_hi": 0.5776,
+    "coverage": 0.8258,
+    "confident_accuracy": 0.9388,
+    "n_likely_fail": 300,
+    "fail_npv": 0.95,
+    "n_likely_success": 27,
+    "success_precision": 0.8148,
+    "successes_caught": 0.3492,
+    "n_uncertain": 69,
+    "uncertain_success_rate": 0.3768
+   }
+  ],
+  "6": [
+   {
+    "split": "chosen_on_2021_2023",
+    "n": 296,
+    "t_lo": 0.2747,
+    "t_hi": 0.5073,
+    "coverage": 0.8986,
+    "confident_accuracy": 0.9323,
+    "n_likely_fail": 230,
+    "fail_npv": 0.9522,
+    "n_likely_success": 36,
+    "success_precision": 0.8056,
+    "successes_caught": 0.5918,
+    "n_uncertain": 30,
+    "uncertain_success_rate": 0.3
+   },
+   {
+    "split": "test_2024_unseen",
+    "n": 100,
+    "t_lo": 0.2747,
+    "t_hi": 0.5073,
+    "coverage": 0.93,
+    "confident_accuracy": 0.9462,
+    "n_likely_fail": 81,
+    "fail_npv": 0.9877,
+    "n_likely_success": 12,
+    "success_precision": 0.6667,
+    "successes_caught": 0.8889,
+    "n_uncertain": 7,
+    "uncertain_success_rate": 0.0
+   },
+   {
+    "split": "production_all_folds",
+    "n": 396,
+    "t_lo": 0.412,
+    "t_hi": 0.5561,
+    "coverage": 0.9444,
+    "confident_accuracy": 0.9358,
+    "n_likely_fail": 332,
+    "fail_npv": 0.9518,
+    "n_likely_success": 42,
+    "success_precision": 0.8095,
+    "successes_caught": 0.5862,
+    "n_uncertain": 22,
+    "uncertain_success_rate": 0.3636
+   }
+  ]
+ },
+ "two_stage": [
+  {
+   "split": "test_2024_unseen",
+   "policy": "always say 'fail'",
+   "coverage": 1.0,
+   "confident_accuracy": 0.91,
+   "successes_caught": 0,
+   "n_successes": 9,
+   "decided_at_month_3": null,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "test_2024_unseen",
+   "policy": "month 3 only",
+   "coverage": 0.71,
+   "confident_accuracy": 0.9155,
+   "successes_caught": 4,
+   "n_successes": 9,
+   "decided_at_month_3": 0.71,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "test_2024_unseen",
+   "policy": "month 6 only",
+   "coverage": 0.93,
+   "confident_accuracy": 0.9462,
+   "successes_caught": 8,
+   "n_successes": 9,
+   "decided_at_month_3": 0.0,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "test_2024_unseen",
+   "policy": "month 3, then month 6 for the uncertain",
+   "coverage": 0.95,
+   "confident_accuracy": 0.9158,
+   "successes_caught": 8,
+   "n_successes": 9,
+   "decided_at_month_3": 0.71,
+   "forced_accuracy_all": 0.92
+  },
+  {
+   "split": "all_folds_pooled",
+   "policy": "always say 'fail'",
+   "coverage": 1.0,
+   "confident_accuracy": 0.8409,
+   "successes_caught": 0,
+   "n_successes": 63,
+   "decided_at_month_3": null,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "all_folds_pooled",
+   "policy": "month 3 only",
+   "coverage": 0.7045,
+   "confident_accuracy": 0.9283,
+   "successes_caught": 29,
+   "n_successes": 63,
+   "decided_at_month_3": 0.7045,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "all_folds_pooled",
+   "policy": "month 6 only",
+   "coverage": 0.9066,
+   "confident_accuracy": 0.9471,
+   "successes_caught": 41,
+   "n_successes": 63,
+   "decided_at_month_3": 0.0,
+   "forced_accuracy_all": null
+  },
+  {
+   "split": "all_folds_pooled",
+   "policy": "month 3, then month 6 for the uncertain",
+   "coverage": 0.9318,
+   "confident_accuracy": 0.916,
+   "successes_caught": 42,
+   "n_successes": 63,
+   "decided_at_month_3": 0.7045,
+   "forced_accuracy_all": 0.904
+  }
+ ],
+ "thr": {
+  "3": [
+   0.1007,
+   0.5297
+  ],
+  "6": [
+   0.2747,
+   0.5073
+  ]
+ },
+ "journey": [
+  [
+   "v1 boosted trees",
+   "One gradient-boosted classifier on the early signals.",
+   0.547,
+   0.695
+  ],
+  [
+   "+ soft labels",
+   "Train on how close each DApp came to the bar, not just pass or fail.",
+   0.572,
+   0.703
+  ],
+  [
+   "+ wallet-level features",
+   "Acquisition shape, user quality and overlap, from 10 GB of wallet rows.",
+   0.58,
+   0.664
+  ],
+  [
+   "Pooled panel forecaster",
+   "Forecast each DApp's wallets at months 10\u201312, then read off the chance of clearing the bar.",
+   0.629,
+   0.664
+  ],
+  [
+   "v2 blend",
+   "Soft-label trees plus TVL, averaged with the panel forecaster.",
+   0.608,
+   0.689
+  ],
+  [
+   "Every extra data source",
+   "TVL, token transfers and users' history before launch.",
+   0.58,
+   0.692
+  ],
+  [
+   "v3 nested ensemble",
+   "The best forecasters and classifiers, averaged in log-odds and re-chosen for every test year.",
+   0.597,
+   0.717
+  ]
+ ],
+ "members": {
+  "3": [
+   "Panel AR forecaster",
+   "Ridge forecaster with lags",
+   "Szabo\u2013Huberman (last month's wallets)",
+   "Ridge forecaster"
+  ],
+  "6": [
+   "Boosted forecaster",
+   "Boosted forecaster with lags",
+   "v1 boosted trees",
+   "Boosted forecaster, local weights"
+  ]
+ }
+}

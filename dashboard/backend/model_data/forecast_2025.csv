@@ -1,0 +1,76 @@
+slug,name,category,launch_month,peak_wallets,p3,band3,p6,band6
+ekubo,Ekubo,DEX,2025-03,33773.0,0.53,unsure,0.76,success
+almanak,Almanak,Other,2025-06,4122.0,0.523,unsure,0.669,success
+cap,cap,DeFi,2025-07,5288.0,0.475,unsure,0.419,unsure
+alphagrowth,alphagrowth,Other,2025-06,1099.0,0.396,unsure,0.241,fail
+tokenworks,TokenWorks,NFT,2025-09,13560.0,0.357,unsure,0.586,success
+hyperithm,Hyperithm,Other,2025-07,660.0,0.352,unsure,0.416,unsure
+resolv-usr,Resolv USR,Other,2025-05,20642.0,0.338,unsure,0.185,fail
+layerzero-v2,LayerZero V2,Infrastructure,2025-01,587.0,0.329,unsure,0.623,success
+moremarkets.xyz,MoreMarkets.xyz,DeFi,2025-05,816.0,0.314,unsure,0.198,fail
+spark-savings,Spark Savings,DeFi,2025-03,479.0,0.311,unsure,0.328,fail
+unicrypt-vesting-v2,Unicrypt Vesting V2,Other,2025-08,665.0,0.307,unsure,0.027,fail
+bracket-vaults,Bracket Vaults,Other,2025-07,260.0,0.272,fail,0.122,fail
+yieldfi,YieldFi,DeFi,2025-04,290.0,0.249,fail,0.229,fail
+privacy-pools,Privacy Pools,Infrastructure,2025-03,499.0,0.242,fail,0.13,fail
+superreturn,SuperReturn,Other,2025-08,177.0,0.236,fail,0.016,fail
+zerobase-cedefi,ZEROBASE CeDeFi,Other,2025-01,153.0,0.212,fail,0.155,fail
+zerolend-vaults,ZeroLend Vaults,Other,2025-07,80.0,0.189,fail,0.046,fail
+skate-amm,Skate AMM,DEX,2025-05,67904.0,0.175,fail,0.119,fail
+eulerdebt,EulerDebt,Other,2025-09,314.0,0.163,fail,0.006,fail
+harbor,Harbor,DeFi,2025-12,42.0,0.111,fail,,
+bunni-v2,Bunni V2,DEX,2025-01,81.0,0.099,fail,0.006,fail
+yieldoor,Yieldoor,DeFi,2025-05,41.0,0.093,fail,0.005,fail
+seamless-v2,Seamless V2,DeFi,2025-09,45.0,0.092,fail,0.043,fail
+mstable-v2,mStable V2,DeFi,2025-07,40.0,0.088,fail,0.019,fail
+syntropia,Syntropia,DeFi,2025-07,42.0,0.081,fail,0.01,fail
+parallel-protocol-v2,Parallel Protocol V2,DeFi,2025-01,27.0,0.076,fail,0.005,fail
+uncx-network-v4,UNCX Network V4,Other,2025-02,8.0,0.073,fail,0.009,fail
+api3,Api3,Other,2025-11,22.0,0.073,fail,,
+neemo-finance,Neemo Finance,DeFi,2025-01,47.0,0.066,fail,0.004,fail
+cork-v1,Cork V1,DeFi,2025-02,87.0,0.065,fail,0.005,fail
+bitfi-basis,BitFi Basis,Other,2025-04,6.0,0.062,fail,0.008,fail
+alvara,Alvara,DeFi,2025-08,51.0,0.054,fail,0.005,fail
+d2-finance,D2 Finance,Other,2025-01,16.0,0.052,fail,0.005,fail
+rubicon,Rubicon,DEX,2025-02,48.0,0.048,fail,0.004,fail
+aarna-protocol,Aarna Protocol,DeFi,2025-02,38.0,0.044,fail,0.013,fail
+t3rn-bridge,t3rn Bridge,Infrastructure,2025-06,6.0,0.042,fail,0.005,fail
+prodigy.fi-v1,Prodigy.Fi V1,DeFi,2025-11,9.0,0.038,fail,,
+maxshot,MaxShot,Other,2025-12,8.0,0.035,fail,,
+river-omni-cdp,River Omni-CDP,Other,2025-07,347.0,0.032,fail,0.058,fail
+accountable,Accountable,DeFi,2025-12,5.0,0.024,fail,,
+sierra-protocol,Sierra Protocol,DeFi,2025-11,5.0,0.024,fail,,
+detrade,DeTrade,Other,2025-02,2.0,0.021,fail,0.019,fail
+bima-cdp,BIMA CDP,DeFi,2025-03,1.0,0.019,fail,0.005,fail
+native-credit-pool,Native Credit Pool,DeFi,2025-04,3.0,0.019,fail,0.004,fail
+aera-v3,Aera V3,Other,2025-05,1.0,0.019,fail,0.005,fail
+more-vaults,MORE Vaults,Other,2025-10,4.0,0.018,fail,0.006,fail
+credit-coop,Credit Coop,DeFi,2025-06,6.0,0.015,fail,0.005,fail
+lista-lending,Lista Lending,DeFi,2025-09,8.0,0.014,fail,0.005,fail
+re,Re,DeFi,2025-01,6.0,0.014,fail,0.005,fail
+yo-protocol,YO Protocol,DeFi,2025-01,2.0,0.013,fail,0.004,fail
+makina,Makina,Other,2025-09,3.0,0.013,fail,0.005,fail
+parallel-protocol-v3,Parallel Protocol V3,DeFi,2025-06,2.0,0.013,fail,0.006,fail
+yield-basis,Yield Basis,DeFi,2025-09,2.0,0.013,fail,0.005,fail
+saffron-vaults,Saffron Vaults,DeFi,2025-11,2.0,0.013,fail,,
+basedbid,basedbid,DeFi,2025-11,3.0,0.013,fail,,
+dtrinity-dusd,dTRINITY dUSD,DeFi,2025-12,2.0,0.013,fail,,
+pepeteam-dex,PepeTeam DEX,DEX,2025-04,4.0,0.013,fail,0.005,fail
+infinifi,infiniFi,DeFi,2025-05,1.0,0.011,fail,0.004,fail
+alto,Alto,DeFi,2025-12,1.0,0.011,fail,,
+moneyfi-v1,MoneyFi V1,DeFi,2025-05,5.0,0.011,fail,0.005,fail
+rheo,Rheo,DeFi,2025-01,4.0,0.011,fail,0.005,fail
+overtime,Overtime,DeFi,2025-02,1.0,0.011,fail,0.005,fail
+legion,Legion,DeFi,2025-08,3.0,0.011,fail,0.006,fail
+clovis,Clovis,DeFi,2025-02,1.0,0.011,fail,0.003,fail
+bundles,Bundles,DeFi,2025-09,2.0,0.011,fail,0.004,fail
+lombard-vaults,Lombard Vaults,Other,2025-09,1.0,0.011,fail,0.007,fail
+defx,Defx,DeFi,2025-02,1.0,0.011,fail,0.005,fail
+spiral-stake,Spiral Stake,DeFi,2025-07,1.0,0.011,fail,0.004,fail
+solid-yield,Solid Yield,DeFi,2025-05,0.0,0.011,fail,0.004,fail
+sir,SIR,DeFi,2025-02,1.0,0.011,fail,0.005,fail
+rezerve-lending,Rezerve Lending,DeFi,2025-08,1.0,0.011,fail,0.004,fail
+superloop,Superloop,Other,2025-06,0.0,0.011,fail,0.005,fail
+steer-protocol,Steer Protocol,DeFi,2025-01,3.0,0.011,fail,0.005,fail
+vaultlayer,VaultLayer,DeFi,2025-06,4.0,0.011,fail,0.005,fail
+warp-finance,Warp Finance,DeFi,2025-07,1.0,0.011,fail,0.003,fail

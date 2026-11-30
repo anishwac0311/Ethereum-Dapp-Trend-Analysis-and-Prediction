@@ -1,0 +1,16 @@
+# Standalone mode for the dashboard AMI (not used when the instance joins an ECS cluster).
+# Enable with:  sudo systemctl enable --now dapp-dashboard
+[Unit]
+Description=Ethereum DApp dashboard (site + APIs)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+RestartSec=5
+ExecStartPre=-/usr/bin/docker rm -f dapp-dashboard
+ExecStart=/usr/bin/docker run --name dapp-dashboard -p 80:8000 dapp-dashboard:latest
+ExecStop=/usr/bin/docker stop dapp-dashboard
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+# Local run of the full dashboard:  docker compose up --build   ->  http://localhost:8000
+services:
+  dashboard:
+    build: .
+    image: dapp-dashboard:latest
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

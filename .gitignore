@@ -64,3 +64,6 @@ agent-transcripts/
 
 # Office lock files
 ~$*
+
+# AMI build input (docker save output)
+deploy/aws/ami/*.tar.gz

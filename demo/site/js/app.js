@@ -82,6 +82,7 @@ function render(){
   const tipEl=document.getElementById("tip"); if(tipEl) tipEl.classList.remove("on");
   let body;
   if(S.view==="home") body=vHome(); else if(S.view==="about") body=vAbout(); else if(S.view==="method") body=vMethod(); else if(S.view==="pick") body=vPick(); else if(S.view==="qindex") body=vQIndex(); else if(S.view==="qpage") body=vQPage(); else if(S.view==="compare") body=vCompare(); else if(S.view==="game") body=vGame(); else if(S.view==="card"){ body=vCard(); } else if(S.view==="wall") body=vWall();
+  else if(XVIEWS[S.view]) body=XVIEWS[S.view]();
   else {
     const p=pages()[S.idx]; if(!S.read.includes(p)) S.read.push(p);
     S.notes=S.notes||{}; S.path=S.path||{};
@@ -103,7 +104,7 @@ function render(){
   const csw=document.querySelector(".c-swipe"), ctb=document.querySelector(".c-table"); if(csw&&ctb) csw.hidden=ctb.scrollWidth<=ctb.clientWidth+1;
 }
 /* each main page has its own address (#q3, #compare …): a refresh keeps the page, links can point at it, back and forward work */
-const HASH_VIEWS=["compare","game","method","about","wall"];
+const HASH_VIEWS=["compare","game","method","about","wall",...Object.keys(XVIEWS)];
 function hashOf(){ const v=S.view;
   if(v==="home") return "";
   if(v==="qpage") return S.sq;

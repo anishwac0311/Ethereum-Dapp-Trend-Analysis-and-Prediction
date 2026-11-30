@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Ethereum DApp dashboard on an ECS cluster backed by EC2 instances launched from the
+  dashboard AMI (deploy/aws/ami/dapp-dashboard.pkr.hcl). The image is baked into the AMI,
+  so the service runs without a container registry. Serves http://<instance-ip>/ on port 80.
+
+Parameters:
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Description: The AMI Packer printed (dapp-dashboard-ecs-...)
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Public subnets (instances get a public IP)
+  InstanceType:
+    Type: String
+    Default: t3.medium
+  AllowedCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: Who may open the dashboard on port 80
+  DesiredCount:
+    Type: Number
+    Default: 1
+
+Resources:
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Sub "${AWS::StackName}"
+
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref InstanceRole]
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: DApp dashboard on port 80
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: !Ref AllowedCidr
+
+  LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref AmiId
+        InstanceType: !Ref InstanceType
+        IamInstanceProfile: { Arn: !GetAtt InstanceProfile.Arn }
+        MetadataOptions: { HttpTokens: required }
+        NetworkInterfaces:
+          - DeviceIndex: 0
+            AssociatePublicIpAddress: true
+            Groups: [!Ref SecurityGroup]
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            echo "ECS_CLUSTER=${Cluster}" >> /etc/ecs/ecs.config
+
+  AutoScalingGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      VPCZoneIdentifier: !Ref SubnetIds
+      MinSize: "1"
+      MaxSize: "2"
+      DesiredCapacity: "1"
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: !Sub "${AWS::StackName}-instance"
+          PropagateAtLaunch: true
+
+  CapacityProvider:
+    Type: AWS::ECS::CapacityProvider
+    Properties:
+      AutoScalingGroupProvider:
+        AutoScalingGroupArn: !Ref AutoScalingGroup
+        ManagedScaling: { Status: ENABLED, TargetCapacity: 100 }
+        ManagedTerminationProtection: DISABLED
+
+  ClusterCapacity:
+    Type: AWS::ECS::ClusterCapacityProviderAssociations
+    Properties:
+      Cluster: !Ref Cluster
+      CapacityProviders: [!Ref CapacityProvider]
+      DefaultCapacityProviderStrategy:
+        - CapacityProvider: !Ref CapacityProvider
+          Weight: 1
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/ecs/${AWS::StackName}"
+      RetentionInDays: 30
+
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub "${AWS::StackName}"
+      RequiresCompatibilities: [EC2]
+      NetworkMode: bridge
+      ContainerDefinitions:
+        - Name: dashboard
+          Image: dapp-dashboard:latest      # pre-loaded in the AMI; ECS_IMAGE_PULL_BEHAVIOR=prefer-cached
+          Essential: true
+          Memory: 1536
+          Cpu: 1024
+          PortMappings:
+            - ContainerPort: 8000
+              HostPort: 80
+          Environment:
+            - Name: DASH_WATCH
+              Value: "0"
+          HealthCheck:
+            Command: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)\" || exit 1"]
+            Interval: 30
+            Timeout: 5
+            Retries: 3
+            StartPeriod: 90
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref LogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: dashboard
+
+  Service:
+    Type: AWS::ECS::Service
+    DependsOn: ClusterCapacity
+    Properties:
+      Cluster: !Ref Cluster
+      ServiceName: dapp-dashboard
+      TaskDefinition: !Ref TaskDefinition
+      DesiredCount: !Ref DesiredCount
+      CapacityProviderStrategy:
+        - CapacityProvider: !Ref CapacityProvider
+          Weight: 1
+      DeploymentConfiguration:
+        MinimumHealthyPercent: 0      # one host port 80 per instance: stop the old task before starting the new one
+        MaximumPercent: 100
+
+Outputs:
+  Cluster:
+    Value: !Ref Cluster
+  FindTheAddress:
+    Description: The instance's public IP serves the dashboard on port 80
+    Value: !Sub "aws ec2 describe-instances --filters Name=tag:Name,Values=${AWS::StackName}-instance Name=instance-state-name,Values=running --query 'Reservations[].Instances[].PublicIpAddress' --output text --region ${AWS::Region}"

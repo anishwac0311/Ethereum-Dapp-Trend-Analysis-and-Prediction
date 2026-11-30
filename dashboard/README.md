@@ -1,6 +1,8 @@
-# DApp Dataset Dashboard
+# Backend APIs and dataset explorer
 
-Interactive React + FastAPI dashboard comparing **v1** (`dapp_data/`) and **v2** (`dapp_data_v2/`).
+`backend/` is the FastAPI app that serves the whole deliverable: the dashboard site (`demo/site`) at `/`, this React dataset explorer at `/explorer/`, the data APIs over the curated CSVs (`/api/...`), the model APIs (`/api/model/...`, `backend/model_api.py`) and API docs at `/docs`. To deploy it, see [../DEPLOY.md](../DEPLOY.md).
+
+`frontend/` is the dataset explorer comparing **v1** (`dapp_data/`) and **v2** (`dapp_data_v2/`). Build it for the backend with `npm run build:explorer` (base path `/explorer/`). For development, `npm run dev` serves it on :5173 with /api proxied to :8000.
 
 ## Run (dev)
 
@@ -28,12 +30,12 @@ Open http://127.0.0.1:5173
 
 ```powershell
 cd dashboard\frontend
-npm run build
+npm run build:explorer
 cd ..\backend
 ..\..\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Then open http://127.0.0.1:8000 (FastAPI serves `frontend/dist`).
+Then open http://127.0.0.1:8000 for the dashboard and http://127.0.0.1:8000/explorer/ for this explorer (FastAPI serves `frontend/dist` there).
 
 ## Live data
 

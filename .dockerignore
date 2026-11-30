@@ -1,0 +1,26 @@
+# Allow-list: send only what the image needs. The data folders also hold ~11 GB of local
+# DuckDB files and caches that must never enter the build context.
+*
+
+!Dockerfile
+!dashboard/backend/**
+!dashboard/frontend/**
+!demo/site/**
+
+# the curated dataset: exactly the files tracked in git
+!dapp_data/activity.csv
+!dapp_data/contract_map.csv
+!dapp_data/dapp_panel.csv
+!dapp_data/dapp_static.csv
+!dapp_data/protocols.csv
+!dapp_data/run.log
+!dapp_data_v2/*.csv
+!dapp_data_v2/run.log
+
+# never these, even inside allowed folders
+**/node_modules
+**/__pycache__
+**/*.pyc
+dashboard/frontend/dist
+demo/site/_t.html
+demo/site/.vercel

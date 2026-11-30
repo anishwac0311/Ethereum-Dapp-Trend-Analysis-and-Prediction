@@ -1,0 +1,31 @@
+{
+  "family": "dapp-dashboard",
+  "requiresCompatibilities": ["FARGATE", "EC2"],
+  "networkMode": "awsvpc",
+  "cpu": "1024",
+  "memory": "2048",
+  "runtimePlatform": { "operatingSystemFamily": "LINUX", "cpuArchitecture": "X86_64" },
+  "executionRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "dashboard",
+      "image": "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/dapp-dashboard:${IMAGE_TAG}",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8000, "protocol": "tcp" }],
+      "environment": [{ "name": "DASH_WATCH", "value": "0" }],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)\" || exit 1"],
+        "interval": 30, "timeout": 5, "retries": 3, "startPeriod": 90
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/dapp-dashboard",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "dashboard",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

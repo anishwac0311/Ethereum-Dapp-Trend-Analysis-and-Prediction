@@ -1,4 +1,11 @@
-"""FastAPI backend for the DApp v1 vs v2 dashboard."""
+"""FastAPI backend for the Ethereum DApp dashboard.
+
+Serves, from one process:
+  /             the combined dashboard site (demo/site: Explore, Questions, Model, Play)
+  /explorer/    the v1 vs v2 dataset explorer (React, dashboard/frontend/dist built with base /explorer/)
+  /api/...      the data APIs (DuckDB over the curated CSVs) and the model APIs (/api/model/...)
+  /docs         interactive API documentation
+"""
 
 from __future__ import annotations
 
@@ -6,6 +13,7 @@ import asyncio
 import json
 import logging
 import math
+import os
 import re
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -30,6 +38,7 @@ try:
     from loader import STORE, initial_load
     from pipeline_status import parse_run_log
     from watcher import WATCHER
+    from model_api import router as model_router
 except ImportError:
     from .dictionary import (
         COLUMN_DESCRIPTIONS,
@@ -44,6 +53,7 @@ except ImportError:
     from .loader import STORE, initial_load
     from .pipeline_status import parse_run_log
     from .watcher import WATCHER
+    from .model_api import router as model_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -52,8 +62,10 @@ logging.basicConfig(
 )
 log = logging.getLogger("dashboard")
 
-ROOT = Path(__file__).resolve().parents[2]
-STATIC_DIR = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+ROOT = Path(os.environ.get("DAPP_ROOT", Path(__file__).resolve().parents[2]))
+STATIC_DIR = Path(os.environ.get("EXPLORER_DIR", Path(__file__).resolve().parents[1] / "frontend" / "dist"))
+SITE_DIR = Path(os.environ.get("SITE_DIR", ROOT / "demo" / "site"))
+WATCH = os.environ.get("DASH_WATCH", "1") != "0"   # 0 in the container: the data there never changes
 
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 SAFE_TABLE = re.compile(r"^v[12]_[a-z_]+$")
@@ -106,11 +118,13 @@ def _one(sql: str, params: list | None = None) -> dict | None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     initial_load()
-    WATCHER.start()
+    if WATCH:
+        WATCHER.start()
     # seed pipeline status
     WATCHER._last_status = parse_run_log()
     yield
-    WATCHER.stop()
+    if WATCH:
+        WATCHER.stop()
 
 
 app = FastAPI(title="DApp Dataset Dashboard", version="1.0.0", lifespan=lifespan)
@@ -120,6 +134,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(model_router)
 
 
 # ── meta / schema ──────────────────────────────────────────────────────────
@@ -858,33 +873,42 @@ def pipeline():
     return WATCHER.status() or parse_run_log()
 
 
-# ── static frontend (production build) ─────────────────────────────────────
+# ── static sites ────────────────────────────────────────────────────────────
+# /explorer/ : the React dataset explorer (SPA). / : the combined dashboard site (static files).
 
-@app.get("/")
-def root():
+def _explorer_index():
     index = STATIC_DIR / "index.html"
     if index.exists():
         return FileResponse(index)
-    return {
-        "message": "DApp Dataset Dashboard API",
-        "ui": "Run the Vite frontend (npm run dev) or build frontend/dist",
-        "meta": "/api/meta",
-        "docs": "/docs",
-    }
+    raise HTTPException(404, "Dataset explorer not built: cd dashboard/frontend && npm run build:explorer")
 
 
 if (STATIC_DIR / "assets").exists():
-    app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
+    app.mount("/explorer/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="explorer-assets")
+
+
+@app.get("/explorer")
+@app.get("/explorer/{full_path:path}")
+def explorer(full_path: str = ""):
+    candidate = (STATIC_DIR / full_path).resolve()
+    if full_path and candidate.is_file() and STATIC_DIR.resolve() in candidate.parents:
+        return FileResponse(candidate)
+    return _explorer_index()
+
+
+@app.get("/")
+def root():
+    index = SITE_DIR / "index.html"
+    if index.exists():
+        return FileResponse(index)
+    return {"message": "Ethereum DApp dashboard API", "docs": "/docs", "explorer": "/explorer/"}
 
 
 @app.get("/{full_path:path}")
-def spa(full_path: str = ""):
+def site(full_path: str = ""):
     if full_path.startswith("api"):
         raise HTTPException(404)
-    index = STATIC_DIR / "index.html"
-    candidate = STATIC_DIR / full_path
-    if full_path and candidate.is_file():
+    candidate = (SITE_DIR / full_path).resolve()
+    if full_path and candidate.is_file() and SITE_DIR.resolve() in candidate.parents:
         return FileResponse(candidate)
-    if index.exists():
-        return FileResponse(index)
-    raise HTTPException(404, "Frontend not built. Use Vite on :5173 or run npm run build.")
+    raise HTTPException(404)

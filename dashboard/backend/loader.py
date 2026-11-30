@@ -18,7 +18,10 @@ except ImportError:
 
 log = logging.getLogger("dashboard.loader")
 
-ROOT = Path(__file__).resolve().parents[2]
+import os
+
+# DAPP_ROOT: the folder holding dapp_data/ and dapp_data_v2/ (the repo root by default; /app in the container)
+ROOT = Path(os.environ.get("DAPP_ROOT", Path(__file__).resolve().parents[2]))
 V1_DIR = ROOT / "dapp_data"
 V2_DIR = ROOT / "dapp_data_v2"
 

@@ -1,0 +1,395 @@
+slug,name,category,launch_month,test_year,success,p3,p6,band3,band6,mean_wallets_10_12,peak_first3
+1inch-swap,1inch Swap,DEX,2021-01,2021,1,0.589,0.829,success,success,57872.0,25822.0
+a51-finance-v2,A51 Finance V2,DeFi,2021-07,2021,0,0.182,0.286,unsure,unsure,215.0,581.0
+aelin,Aelin,Social,2021-12,2021,0,0.055,0.004,fail,fail,0.0,29.0
+alchemix-v2,Alchemix V2,DeFi,2021-02,2021,1,0.591,0.628,success,success,4400.0,5652.0
+allbridge-classic,Allbridge Classic,Infrastructure,2021-02,2021,0,0.527,0.493,unsure,unsure,1003.0,6306.0
+angle,Angle,DeFi,2021-10,2021,1,0.372,0.326,unsure,unsure,2417.0,910.0
+ante-finance,Ante Finance,DeFi,2021-09,2021,0,0.004,0.001,fail,fail,2.0,2.0
+arbitrum-bridge,Arbitrum Bridge,Infrastructure,2021-05,2021,1,0.073,0.561,fail,success,35322.0,38.0
+arrakis-modular,Arrakis Modular,DeFi,2024-08,2021,0,0.004,0.002,fail,fail,6.0,1.0
+arrakis-v1,Arrakis V1,DeFi,2021-06,2021,0,0.004,0.002,fail,fail,3.0,3.0
+arrakis-v2,Arrakis V2,DeFi,2023-02,2021,0,0.005,0.002,fail,fail,1.0,4.0
+autofinance,AUTOfinance,DeFi,2021-11,2021,0,0.004,0.017,fail,fail,3.0,2.0
+axelar,Axelar,Infrastructure,2021-12,2021,0,0.004,0.002,fail,fail,344.0,2.0
+balancer-cow-amm,Balancer CoW AMM,DEX,2024-07,2021,0,0.023,0.002,fail,fail,2.0,10.0
+balancer-v2,Balancer V2,DEX,2021-04,2021,1,0.569,0.606,success,success,12948.0,9006.0
+balancer-v3,Balancer V3,DEX,2024-12,2021,1,0.364,0.481,unsure,unsure,8508.0,1886.0
+bamboodefi,BambooDeFi,DEX,2021-02,2021,0,0.004,0.001,fail,fail,0.0,1.0
+beanstalk,Beanstalk,DeFi,2021-08,2021,0,0.305,0.293,unsure,unsure,440.0,1103.0
+benddao-lending-v1,BendDAO Lending V1,NFT,2021-04,2021,1,0.642,0.624,success,success,9858.0,5581.0
+bent-finance,Bent Finance,DeFi,2021-04,2021,1,0.003,0.177,fail,fail,1686.0,1.0
+beta-finance-v1,Beta Finance V1,DeFi,2021-08,2021,0,0.372,0.005,unsure,fail,190.0,8672.0
+beta-finance-v2,Beta Finance V2,DeFi,2023-11,2021,0,0.004,0.002,fail,fail,2.0,8.0
+bifi,BiFi,DeFi,2021-01,2021,0,0.029,0.005,fail,fail,39.0,94.0
+bio-protocol,Bio Protocol,DeFi,2021-06,2021,0,0.104,0.061,unsure,fail,125.0,476.0
+bridge-mutual,Bridge Mutual,DeFi,2021-12,2021,0,0.124,0.017,unsure,fail,45.0,211.0
+bumper-finance,Bumper Finance,DeFi,2021-12,2021,0,0.074,0.005,fail,fail,38.0,974.0
+button-tranche,Button Tranche,DeFi,2021-12,2021,0,0.004,0.002,fail,fail,3.0,1.0
+button-wrappers,Button Wrappers,DeFi,2021-09,2021,0,0.005,0.002,fail,fail,1.0,1.0
+clipper,Clipper,DEX,2021-06,2021,0,0.346,0.151,unsure,fail,14.0,876.0
+complifi,CompliFi,DeFi,2021-03,2021,0,0.003,0.001,fail,fail,0.0,2.0
+composable-finance,Composable Finance,Infrastructure,2021-05,2021,0,0.56,0.1,success,fail,61.0,1888.0
+convex-finance,Convex Finance,DeFi,2021-05,2021,1,0.553,0.655,success,success,4499.0,4808.0
+cook-finance,Cook Finance,DeFi,2021-03,2021,0,0.005,0.003,fail,fail,7.0,3.0
+cowswap,CoW Swap,DEX,2021-06,2021,0,0.009,0.019,fail,fail,124.0,2.0
+cryptex-v1,Cryptex V1,DeFi,2021-04,2021,0,0.038,0.054,fail,fail,32.0,508.0
+dao-maker-vesting,DAO Maker Vesting,Infrastructure,2021-11,2021,1,0.364,0.295,unsure,unsure,1289.0,4387.0
+de1,De1,DEX,2021-05,2021,0,0.209,0.068,unsure,fail,86.0,629.0
+defil,DeFIL,DeFi,2021-08,2021,0,0.021,0.001,fail,fail,10.0,434.0
+dehive,DeHive,DeFi,2021-08,2021,0,0.024,0.197,fail,fail,6.0,59.0
+demodyfi,Demodyfi,DEX,2021-06,2021,0,0.103,0.001,unsure,fail,2.0,73.0
+dfx-v2,DFX V2,DEX,2021-05,2021,0,0.004,0.002,fail,fail,0.0,1.0
+dfx-v3,DFX V3,DEX,2023-11,2021,0,0.006,0.002,fail,fail,0.0,1.0
+domani-protocol,Domani Protocol,DeFi,2021-07,2021,0,0.004,0.002,fail,fail,0.0,12.0
+domination-finance,Domination Finance,DeFi,2021-09,2021,0,0.005,0.002,fail,fail,1.0,7.0
+dxsale,DxSale,DeFi,2021-02,2021,0,0.006,0.005,fail,fail,39.0,5.0
+elk,Elk,DEX,2021-10,2021,0,0.004,0.002,fail,fail,0.0,0.0
+elyfi,ELYFI,DeFi,2021-07,2021,0,0.01,0.001,fail,fail,16.0,34.0
+emiswap,EmiSwap,DEX,2021-01,2021,0,0.006,0.002,fail,fail,9.0,2.0
+envelop,Envelop,NFT,2021-07,2021,0,0.005,0.002,fail,fail,12.0,1.0
+euler-v1,Euler V1,DeFi,2021-02,2021,1,0.538,0.281,success,unsure,1744.0,5205.0
+euler-v2,Euler V2,DeFi,2024-08,2021,0,0.012,0.002,fail,fail,9.0,14.0
+foundation-nft,Foundation,NFT,2021-01,2021,1,0.6,0.727,success,success,10195.0,9163.0
+fuji-v1,Fuji V1,DeFi,2021-05,2021,0,0.005,0.194,fail,fail,83.0,80.0
+fuji-v2,Fuji V2,DeFi,2023-07,2021,0,0.004,0.002,fail,fail,0.0,1.0
+gamma,Gamma,DeFi,2021-03,2021,0,0.164,0.002,unsure,fail,167.0,1593.0
+genie-nft,Genie,NFT,2021-08,2021,1,0.213,0.661,unsure,success,2192.0,281.0
+hashport,Hashport,Infrastructure,2021-11,2021,0,0.006,0.094,fail,fail,155.0,4.0
+hop-protocol,Hop Protocol,Infrastructure,2021-10,2021,1,0.559,0.641,success,success,11582.0,7806.0
+ichi,ICHI,DeFi,2021-05,2021,0,0.005,0.001,fail,fail,1.0,2.0
+impermax-v2,Impermax V2,DeFi,2021-02,2021,0,0.006,0.001,fail,fail,0.0,7.0
+insurace,InsurAce,DeFi,2021-04,2021,0,0.057,0.017,fail,fail,48.0,155.0
+kine-finance,Kine Finance,DeFi,2021-03,2021,0,0.09,0.014,fail,fail,10.0,269.0
+kromatika,Kromatika,DEX,2021-11,2021,0,0.305,0.3,unsure,unsure,596.0,1198.0
+liquidrium,Liquidrium,DeFi,2021-12,2021,0,0.004,0.002,fail,fail,0.0,8.0
+liquity-v1,Liquity V1,DeFi,2021-04,2021,0,0.417,0.392,unsure,unsure,524.0,2083.0
+lixir-finance,Lixir Finance,DeFi,2021-09,2021,0,0.016,0.001,fail,fail,0.0,49.0
+lobis,Lobis,Other,2021-11,2021,0,0.216,0.175,unsure,fail,1.0,635.0
+looksrare,LooksRare,NFT,2021-12,2021,1,0.706,0.809,success,success,12349.0,26339.0
+loot,Loot,Gaming,2021-08,2021,0,0.388,0.33,unsure,unsure,197.0,3135.0
+manifest,Manifest,Infrastructure,2021-11,2021,0,0.027,0.002,fail,fail,0.0,166.0
+nft20,NFT20,NFT,2021-01,2021,0,0.323,0.149,unsure,fail,156.0,511.0
+nftx,NFTX,NFT,2021-06,2021,1,0.101,0.015,unsure,fail,1428.0,57.0
+notional-v2,Notional V2,DeFi,2021-10,2021,0,0.112,0.052,unsure,fail,135.0,580.0
+notional-v3,Notional V3,DeFi,2024-02,2021,0,0.047,0.052,fail,fail,101.0,60.0
+oh-finance,Oh Finance,DeFi,2021-10,2021,0,0.004,0.001,fail,fail,0.0,9.0
+olympus-dao,Olympus DAO,Other,2021-03,2021,1,0.533,0.873,success,success,19302.0,3685.0
+openleverage,OpenLeverage,DEX,2021-12,2021,0,0.037,0.002,fail,fail,3.0,74.0
+optimism-bridge,Optimism Bridge,Infrastructure,2021-06,2021,1,0.645,0.602,success,success,11816.0,8233.0
+parallel,Parallel,Gaming,2021-02,2021,1,0.087,0.275,fail,unsure,9828.0,64.0
+paraswap,ParaSwap,DEX,2021-08,2021,1,0.614,0.419,success,unsure,6757.0,21258.0
+pendle,Pendle,DeFi,2024-04,2021,1,0.642,0.739,success,success,20859.0,30605.0
+pendle-v2,Pendle V2,DeFi,2021-06,2021,1,0.101,0.022,unsure,fail,2144.0,415.0
+piedao,PieDAO,DeFi,2021-09,2021,0,0.058,0.002,fail,fail,40.0,248.0
+pinksale,PinkSale,DeFi,2021-08,2021,0,0.005,0.002,fail,fail,212.0,1.0
+polkaex,PolkaEx,DEX,2021-04,2021,1,0.023,0.072,fail,fail,1221.0,28.0
+pooltogether-v3,PoolTogether V3,DeFi,2021-10,2021,0,0.09,0.023,fail,fail,81.0,135.0
+poolz-vesting,Poolz Vesting,DeFi,2021-01,2021,0,0.005,0.001,fail,fail,0.0,1.0
+premia-v2,Premia V2,DeFi,2021-02,2021,0,0.031,0.001,fail,fail,3.0,132.0
+radioshack,RadioShack,DEX,2021-08,2021,0,0.006,0.002,fail,fail,76.0,64.0
+rarible,Rarible,NFT,2021-06,2021,1,0.662,0.65,success,success,3041.0,9950.0
+revest-finance,Revest Finance,NFT,2021-09,2021,0,0.091,0.016,fail,fail,32.0,407.0
+rocket-pool,Rocket Pool,DeFi,2021-09,2021,1,0.251,0.192,unsure,fail,3794.0,645.0
+saddle-finance,Saddle Finance,DEX,2021-03,2021,0,0.004,0.001,fail,fail,0.0,1.0
+singularity-finance,Singularity Finance,DeFi,2021-11,2021,1,0.423,0.508,unsure,success,1814.0,2404.0
+solace,Solace,DeFi,2021-11,2021,0,0.022,0.022,fail,fail,36.0,378.0
+stake-dao-yield,Stake DAO Yield,DeFi,2021-01,2021,0,0.108,0.061,unsure,fail,378.0,312.0
+stakewise-v3,StakeWise V3,DeFi,2021-01,2021,0,0.315,0.24,unsure,fail,447.0,687.0
+stonedefi,StoneDefi,DeFi,2021-09,2021,0,0.007,0.001,fail,fail,4.0,51.0
+superform,Superform,DeFi,2021-10,2021,0,0.004,0.002,fail,fail,5.0,0.0
+swapsicle-v1,Swapsicle V1,DEX,2021-07,2021,0,0.021,0.001,fail,fail,2.0,99.0
+swarm-markets,Swarm Markets,DEX,2021-05,2021,0,0.004,0.001,fail,fail,1.0,1.0
+synapse-cross-chain-bridge,Synapse Cross Chain Bridge,Infrastructure,2021-06,2021,1,0.036,0.686,fail,success,9651.0,29.0
+synfutures-v1,SynFutures V1,DeFi,2021-06,2021,0,0.004,0.001,fail,fail,0.0,5.0
+union-protocol,Union Protocol,DeFi,2021-12,2021,0,0.01,0.002,fail,fail,16.0,201.0
+unstoppable-domains,Unstoppable Domains,Infrastructure,2021-07,2021,0,0.554,0.126,success,fail,283.0,2645.0
+vega-protocol,Vega Protocol,DeFi,2021-07,2021,0,0.327,0.124,unsure,fail,158.0,958.0
+vesper,Vesper,DeFi,2021-02,2021,0,0.622,0.256,success,fail,285.0,3705.0
+warp-protocol,Warp Protocol,DeFi,2021-01,2021,0,0.016,0.001,fail,fail,3.0,19.0
+wasabix,Wasabix,DeFi,2021-03,2021,0,0.165,0.05,unsure,fail,29.0,656.0
+wolf-game,Wolf Game,Gaming,2021-11,2021,0,0.617,0.434,success,unsure,473.0,4694.0
+wowswap,WOWswap,DEX,2021-06,2021,0,0.01,0.002,fail,fail,6.0,4.0
+xave-finance,Xave Finance,DEX,2021-09,2021,0,0.003,0.001,fail,fail,0.0,3.0
+xtoken,xToken,DeFi,2021-05,2021,0,0.007,0.002,fail,fail,8.0,5.0
+yearn-finance,Yearn Finance,DeFi,2021-03,2021,0,0.005,0.001,fail,fail,3.0,8.0
+yel-finance,Yel Finance,DeFi,2021-06,2021,0,0.168,0.238,unsure,fail,79.0,344.0
+yield-protocol,Yield Protocol,DeFi,2021-10,2021,0,0.519,0.346,unsure,unsure,476.0,1725.0
+9inch-v2,9inch V2,DEX,2022-10,2022,1,0.322,0.275,unsure,fail,1324.0,5250.0
+aera-v2,Aera V2,Other,2022-08,2022,0,0.164,0.121,unsure,fail,140.0,46.0
+ape-finance,Ape Finance,DeFi,2022-05,2022,0,0.105,0.057,unsure,fail,6.0,208.0
+apx-bridge,APX Bridge,Infrastructure,2022-03,2022,0,0.063,0.309,fail,unsure,179.0,12.0
+aster-bridge,Aster Bridge,Infrastructure,2024-06,2022,0,0.207,0.108,unsure,fail,385.0,68.0
+aura,Aura,DeFi,2022-12,2022,0,0.355,0.506,unsure,unsure,397.0,769.0
+bao-baskets,BAO Baskets,DeFi,2022-02,2022,0,0.021,0.008,fail,fail,47.0,2.0
+blur,Blur,NFT,2022-07,2022,1,0.396,0.751,unsure,success,31887.0,1175.0
+blur-bids,Blur Bids,NFT,2022-12,2022,1,0.594,0.544,success,success,29890.0,63516.0
+blur-lending,Blur Lending,NFT,2023-05,2022,1,0.58,0.666,success,success,3582.0,5050.0
+bond-protocol,Bond Protocol,Infrastructure,2022-11,2022,0,0.279,0.15,unsure,fail,27.0,119.0
+bunni-v1,Bunni v1,DeFi,2022-10,2022,0,0.017,0.102,fail,fail,233.0,43.0
+charm-finance-v2,Charm Finance V2,DeFi,2022-11,2022,0,0.027,0.006,fail,fail,2.0,3.0
+clearpool-lending,Clearpool Lending,DeFi,2022-05,2022,0,0.073,0.04,fail,fail,7.0,29.0
+clearpool-tpool,Clearpool TPOOL,DeFi,2024-04,2022,0,0.021,0.016,fail,fail,0.0,2.0
+clever,CLever,DeFi,2022-10,2022,0,0.145,0.153,unsure,fail,90.0,191.0
+coinscope,Coinscope,Other,2022-12,2022,0,0.019,0.008,fail,fail,2.0,1.0
+compound-v3,Compound V3,DeFi,2022-08,2022,1,0.307,0.599,unsure,success,1289.0,421.0
+concentrator,Concentrator,DeFi,2022-02,2022,0,0.421,0.494,unsure,unsure,419.0,1547.0
+contango-v1,Contango V1,DeFi,2022-11,2022,0,0.018,0.012,fail,fail,0.0,1.0
+dinero-(pxeth),Dinero (pxETH),DeFi,2024-07,2022,0,0.24,0.158,unsure,fail,138.0,977.0
+dotoracle,DotOracle,Infrastructure,2022-06,2022,0,0.068,0.083,fail,fail,8.0,36.0
+elasticswap,ElasticSwap,DEX,2022-04,2022,0,0.168,0.107,unsure,fail,1.0,77.0
+element-nft-marketplace,Element NFT Marketplace,NFT,2022-04,2022,1,0.059,0.581,fail,success,1888.0,11.0
+equilibria,Equilibria,DeFi,2022-11,2022,0,0.186,0.181,unsure,fail,436.0,102.0
+everrise,EverRise,Infrastructure,2022-04,2022,0,0.02,0.02,fail,fail,0.0,1.0
+exactly,Exactly,DeFi,2022-10,2022,0,0.039,0.015,fail,fail,0.0,19.0
+flashstake,Flashstake,DeFi,2022-07,2022,0,0.17,0.011,unsure,fail,39.0,226.0
+fringe-v1,Fringe V1,DeFi,2022-05,2022,0,0.101,0.011,unsure,fail,10.0,25.0
+fringe-v2,Fringe V2,DeFi,2024-01,2022,0,0.043,0.009,fail,fail,2.0,7.0
+gem-nft,Gem,NFT,2022-02,2022,0,0.527,0.726,unsure,success,2398.0,16411.0
+goober,Goober,DeFi,2022-10,2022,0,0.423,0.227,unsure,fail,219.0,3408.0
+hector-treasury,Hector Treasury,Other,2022-01,2022,0,0.041,0.017,fail,fail,3.0,11.0
+hidden-hand,Hidden Hand,Other,2022-04,2022,0,0.238,0.35,unsure,unsure,465.0,324.0
+insuredao,InsureDAO,DeFi,2022-02,2022,0,0.02,0.013,fail,fail,0.0,1.0
+loop,Loop,DeFi,2022-09,2022,0,0.021,0.014,fail,fail,11.0,2.0
+mahadao-arth,MahaDAO Arth,DeFi,2022-12,2022,0,0.038,0.011,fail,fail,1.0,7.0
+mellow-yield,Mellow Yield,DeFi,2022-07,2022,0,0.029,0.01,fail,fail,2.0,2.0
+metalswap,MetalSwap,DeFi,2022-09,2022,0,0.132,0.01,unsure,fail,1.0,93.0
+neptune-mutual,Neptune Mutual,DeFi,2022-11,2022,0,0.024,0.006,fail,fail,0.0,1.0
+nested,Nested,DeFi,2022-04,2022,0,0.021,0.011,fail,fail,0.0,1.0
+numisme,NumisMe,DeFi,2022-05,2022,0,0.043,0.007,fail,fail,1.0,8.0
+opengdp-shared-security,OpenGDP Shared Security,DeFi,2024-04,2022,0,0.454,0.287,unsure,unsure,847.0,19851.0
+opensea-seaport,OpenSea Seaport,NFT,2022-06,2022,1,0.603,0.678,success,success,130600.0,296549.0
+otherside,Otherside,Gaming,2022-04,2022,0,0.377,0.312,unsure,unsure,11649.0,63389.0
+pancakeswap-amm,PancakeSwap AMM,DEX,2022-09,2022,1,0.519,0.753,unsure,success,5039.0,3209.0
+pancakeswap-amm-v3,PancakeSwap AMM V3,DEX,2024-06,2022,0,0.016,0.015,fail,fail,1.0,0.0
+pancakeswap-stableswap,PancakeSwap StableSwap,DEX,2024-03,2022,0,0.022,0.01,fail,fail,0.0,1.0
+paraspace-lending-v1,ParaSpace Lending V1,DeFi,2022-12,2022,0,0.435,0.57,unsure,success,134.0,1360.0
+phuture,Phuture,DeFi,2022-05,2022,0,0.191,0.013,unsure,fail,15.0,76.0
+pulsar-swap,Pulsar Swap,DEX,2022-09,2022,0,0.042,0.01,fail,fail,0.0,2.0
+qidao,QiDao,DeFi,2022-09,2022,0,0.228,0.017,unsure,fail,19.0,152.0
+quadrat,Quadrat,DeFi,2022-03,2022,0,0.021,0.01,fail,fail,3.0,1.0
+rift-finance,Rift Finance,DeFi,2022-05,2022,0,0.023,0.006,fail,fail,0.0,2.0
+risk-harbor,Risk Harbor,DeFi,2022-01,2022,0,0.219,0.039,unsure,fail,16.0,136.0
+silo-v1,Silo V1,DeFi,2022-08,2022,0,0.034,0.011,fail,fail,1.0,1.0
+sommelier,Sommelier,Other,2022-07,2022,0,0.122,0.155,unsure,fail,156.0,101.0
+spice-trade,Spice Trade,DeFi,2022-03,2022,0,0.133,0.066,unsure,fail,23.0,126.0
+spot-cash,SPOT Cash,DeFi,2022-10,2022,0,0.022,0.007,fail,fail,30.0,3.0
+stargate-v1,Stargate V1,Infrastructure,2022-03,2022,1,0.425,0.706,unsure,success,18211.0,2224.0
+stargate-v2,Stargate V2,Infrastructure,2024-05,2022,1,0.534,0.844,success,success,27998.0,12287.0
+starknet-bridge,Starknet Bridge,Infrastructure,2022-03,2022,1,0.562,0.524,success,success,58833.0,14421.0
+sudoswap-v1,Sudoswap V1,NFT,2022-04,2022,0,0.117,0.507,unsure,unsure,555.0,33.0
+sudoswap-v2,Sudoswap V2,NFT,2023-05,2022,0,0.21,0.314,unsure,unsure,20.0,60.0
+tetu-earn,Tetu Earn,DeFi,2022-04,2022,0,0.025,0.007,fail,fail,14.0,1.0
+tranchess-yield,Tranchess Yield,DeFi,2022-10,2022,0,0.021,0.009,fail,fail,3.0,3.0
+umee,Umee,DeFi,2022-02,2022,0,0.021,0.01,fail,fail,0.0,1.0
+unamano,Unamano,DeFi,2022-11,2022,0,0.029,0.009,fail,fail,0.0,57.0
+uwu-lend,UwU Lend,DeFi,2022-09,2022,0,0.018,0.008,fail,fail,97.0,1.0
+voltz,Voltz,DeFi,2022-05,2022,0,0.187,0.012,unsure,fail,2.0,189.0
+x2y2,X2Y2,NFT,2022-02,2022,1,0.54,0.775,success,success,20204.0,15278.0
+yelay-v1,Yelay V1,DeFi,2022-04,2022,0,0.12,0.029,unsure,fail,15.0,89.0
+yelay-v3,Yelay V3,DeFi,2024-10,2022,0,0.052,0.011,fail,fail,4.0,52.0
+across,Across,Infrastructure,2023-04,2023,1,0.557,0.798,success,success,36733.0,3369.0
+ajna-v2,Ajna V2,DeFi,2023-11,2023,0,0.065,0.014,fail,fail,3.0,31.0
+aloe,Aloe,DeFi,2023-12,2023,0,0.012,0.004,fail,fail,0.0,2.0
+ambient,Ambient,DEX,2023-05,2023,0,0.477,0.299,unsure,unsure,909.0,2658.0
+amphor,Amphor,DeFi,2023-10,2023,0,0.115,0.01,unsure,fail,131.0,113.0
+amulet-v2,Amulet V2,DeFi,2023-03,2023,0,0.028,0.009,fail,fail,39.0,4.0
+antfarm-finance,Antfarm finance,DeFi,2023-01,2023,0,0.111,0.012,unsure,fail,19.0,94.0
+apebond-staking,ApeBond Staking,DeFi,2023-12,2023,0,0.167,0.082,unsure,fail,95.0,187.0
+arcadia-v1,Arcadia V1,DeFi,2023-03,2023,0,0.048,0.009,fail,fail,0.0,253.0
+astaria-v1,Astaria V1,NFT,2023-08,2023,0,0.029,0.012,fail,fail,0.0,24.0
+astaria-v2,Astaria V2,DeFi,2024-04,2023,0,0.012,0.008,fail,fail,0.0,1.0
+astra-dao,Astra DAO,DeFi,2023-04,2023,0,0.039,0.007,fail,fail,0.0,20.0
+astrofi,AstroFi,DEX,2023-01,2023,0,0.024,0.006,fail,fail,0.0,2.0
+barnbridge,BarnBridge,DeFi,2023-03,2023,0,0.012,0.006,fail,fail,0.0,9.0
+base-bridge,Base Bridge,Infrastructure,2023-06,2023,1,0.616,0.541,success,success,101790.0,225963.0
+binance-staked-eth,Binance staked ETH,DeFi,2023-04,2023,0,0.228,0.167,unsure,fail,873.0,209.0
+bitswap,BitSwap,Infrastructure,2023-12,2023,0,0.065,0.012,fail,fail,0.0,97.0
+blast-bridge,Blast Bridge,Infrastructure,2023-11,2023,0,0.532,0.52,success,success,2174.0,67783.0
+boson-protocol,Boson Protocol,DeFi,2023-12,2023,0,0.084,0.011,fail,fail,80.0,260.0
+brickken,Brickken,DeFi,2023-02,2023,0,0.029,0.007,fail,fail,1.0,4.0
+carbon-defi,Carbon Defi,DEX,2023-04,2023,0,0.198,0.094,unsure,fail,169.0,114.0
+cega-v1,Cega V1,DeFi,2023-03,2023,0,0.053,0.021,fail,fail,7.0,71.0
+chaingpt,ChainGPT,DeFi,2023-07,2023,0,0.012,0.006,fail,fail,1.0,0.0
+conic-finance,Conic Finance,DeFi,2023-03,2023,0,0.019,0.008,fail,fail,1.0,2.0
+cron-finance,Cron Finance,DEX,2023-04,2023,0,0.012,0.014,fail,fail,0.0,1.0
+crowdswap,CrowdSwap,DEX,2023-03,2023,0,0.012,0.006,fail,fail,0.0,1.0
+csigma-finance,cSigma Finance,DeFi,2023-10,2023,0,0.036,0.006,fail,fail,3.0,6.0
+davos-protocol,Davos Protocol,DeFi,2023-05,2023,0,0.038,0.01,fail,fail,2.0,8.0
+debtdao,DebtDAO,DeFi,2023-04,2023,0,0.012,0.005,fail,fail,0.0,4.0
+definitive-yield-vaults,Definitive Yield Vaults,DeFi,2023-10,2023,0,0.077,0.007,fail,fail,1.0,17.0
+diamondswap,Diamondswap,DEX,2023-07,2023,0,0.023,0.009,fail,fail,0.0,2.0
+dough-finance,Dough Finance,DeFi,2023-01,2023,1,0.405,0.271,unsure,fail,1996.0,1207.0
+eigencloud,EigenCloud,DeFi,2023-06,2023,1,0.57,0.229,success,fail,83118.0,11962.0
+eigenpie,Eigenpie,DeFi,2024-01,2023,0,0.295,0.358,unsure,unsure,1187.0,5151.0
+ether.fi-liquid,ether.fi Liquid,Other,2024-06,2023,1,0.013,0.012,fail,fail,1812.0,4.0
+ether.fi-stake,ether.fi Stake,DeFi,2023-07,2023,1,0.28,0.799,unsure,success,25036.0,4236.0
+flying-tulip-lend,Flying Tulip Lend,DeFi,2023-05,2023,1,0.412,0.636,unsure,success,3468.0,1329.0
+fx-protocol,fx Protocol,DeFi,2023-09,2023,0,0.012,0.008,fail,fail,12.0,1.0
+gauntlet,Gauntlet,Other,2023-09,2023,0,0.015,0.017,fail,fail,10.0,2.0
+gearbox,Gearbox,DeFi,2023-10,2023,0,0.014,0.006,fail,fail,0.0,1.0
+glitter-finance,Glitter Finance,Infrastructure,2023-06,2023,0,0.039,0.015,fail,fail,0.0,27.0
+grappa-finance,Grappa Finance,DeFi,2023-02,2023,0,0.013,0.008,fail,fail,3.0,2.0
+gravita-protocol,Gravita Protocol,DeFi,2023-05,2023,0,0.199,0.074,unsure,fail,64.0,150.0
+gyroscope-protocol,Gyroscope Protocol,DEX,2023-07,2023,0,0.017,0.009,fail,fail,1.0,1.0
+hats.v2,Hats.V2,Other,2023-02,2023,0,0.088,0.021,fail,fail,31.0,20.0
+hedgey,Hedgey,DeFi,2023-10,2023,0,0.013,0.007,fail,fail,36.0,1.0
+inceptionlrt-(isolated-restaking),InceptionLRT (Isolated Restaking),DeFi,2024-01,2023,0,0.185,0.055,unsure,fail,232.0,403.0
+index-coop,Index Coop,DeFi,2023-08,2023,0,0.012,0.009,fail,fail,3.0,3.0
+kimberlite,Kimberlite,DeFi,2023-04,2023,0,0.013,0.005,fail,fail,0.0,1.0
+knightrade,Knightrade,Other,2023-02,2023,1,0.294,0.155,unsure,fail,1408.0,517.0
+kpk,KPK,Other,2023-01,2023,0,0.042,0.011,fail,fail,6.0,8.0
+krystal-auto-farm-vault,Krystal Auto-Farm Vault,Other,2023-03,2023,0,0.293,0.228,unsure,fail,340.0,461.0
+kuma-protocol,KUMA Protocol,DeFi,2023-05,2023,0,0.044,0.009,fail,fail,1.0,57.0
+linea-bridge,Linea Bridge,Infrastructure,2023-07,2023,1,0.583,0.35,success,unsure,31970.0,114013.0
+lsdx-farm,LSDx Farm,DeFi,2023-03,2023,0,0.085,0.009,fail,fail,1.0,249.0
+lynx,Lynx,DeFi,2023-09,2023,0,0.014,0.01,fail,fail,601.0,1.0
+marswap,MARSWAP,DEX,2023-08,2023,0,0.025,0.01,fail,fail,0.0,1.0
+maverick-v1,Maverick V1,DEX,2023-02,2023,0,0.036,0.022,fail,fail,5.0,10.0
+maverick-v2,Maverick V2,DEX,2024-06,2023,0,0.025,0.005,fail,fail,0.0,10.0
+merlins-seal,Merlins Seal,Infrastructure,2023-09,2023,1,0.116,0.302,unsure,unsure,4869.0,20.0
+morpho-blue,Morpho Blue,DeFi,2023-12,2023,1,0.327,0.595,unsure,success,4182.0,606.0
+morpho-optimizer-aavev3,Morpho Optimizer AaveV3,DeFi,2023-04,2023,0,0.144,0.039,unsure,fail,38.0,62.0
+multibit-protocol,MultiBit Protocol,Infrastructure,2023-11,2023,0,0.534,0.158,success,fail,152.0,4308.0
+native-swap,Native Swap,DEX,2023-04,2023,0,0.018,0.006,fail,fail,1.0,1.0
+omnibtc,OmniBTC,DeFi,2023-10,2023,0,0.019,0.005,fail,fail,3.0,4.0
+opentrade,OpenTrade,DeFi,2023-11,2023,0,0.012,0.007,fail,fail,0.0,1.0
+peapods-finance,Peapods Finance,DeFi,2023-12,2023,0,0.013,0.011,fail,fail,1.0,1.0
+penpie,Penpie,DeFi,2023-06,2023,0,0.188,0.069,unsure,fail,667.0,171.0
+pepeteam-bridge,PepeTeam Bridge,Infrastructure,2023-03,2023,0,0.12,0.056,unsure,fail,14.0,48.0
+pine-protocol,Pine Protocol,NFT,2023-01,2023,0,0.06,0.027,fail,fail,1.0,31.0
+poolside,Poolside,DEX,2023-08,2023,0,0.012,0.006,fail,fail,0.0,1.0
+prdt,PRDT,DeFi,2023-11,2023,0,0.046,0.007,fail,fail,9.0,8.0
+prismalrt,PrismaLRT,DeFi,2024-02,2023,0,0.012,0.006,fail,fail,0.0,2.0
+prismalst,PrismaLST,DeFi,2023-08,2023,0,0.012,0.008,fail,fail,0.0,1.0
+radiant-v2,Radiant V2,DeFi,2023-07,2023,0,0.012,0.05,fail,fail,126.0,0.0
+sector-finance,Sector Finance,DeFi,2023-02,2023,0,0.012,0.009,fail,fail,0.0,1.0
+secured-finance-lending,Secured Finance Lending,DeFi,2023-12,2023,0,0.021,0.012,fail,fail,1.0,141.0
+shprd,SHPRD,DeFi,2023-07,2023,0,0.012,0.008,fail,fail,0.0,1.0
+skate-fi,Skate Fi,DeFi,2023-05,2023,0,0.041,0.012,fail,fail,3.0,7.0
+smardex-amm,SMARDEX AMM,DEX,2023-03,2023,0,0.289,0.176,unsure,fail,472.0,1225.0
+spark-liquidity-layer,Spark Liquidity Layer,Other,2023-02,2023,0,0.03,0.018,fail,fail,27.0,3.0
+sparklend,SparkLend,DeFi,2023-03,2023,1,0.097,0.498,fail,unsure,1075.0,37.0
+stablz,Stablz,DeFi,2023-01,2023,0,0.3,0.015,unsure,fail,15.0,434.0
+stader,Stader,DeFi,2023-06,2023,0,0.149,0.033,unsure,fail,64.0,100.0
+stealthpad,StealthPad,DeFi,2023-08,2023,0,0.021,0.004,fail,fail,0.0,14.0
+structured-lsd,Structured LSD,DeFi,2023-04,2023,0,0.012,0.01,fail,fail,0.0,55.0
+sturdy-v2,Sturdy V2,DeFi,2023-08,2023,0,0.012,0.007,fail,fail,1.0,1.0
+stusdt,stUSDT,DeFi,2023-07,2023,0,0.067,0.017,fail,fail,15.0,17.0
+sweep-n-flip,Sweep n Flip,NFT,2023-06,2023,0,0.012,0.014,fail,fail,0.0,2.0
+swell-earn,Swell Earn,DeFi,2023-07,2023,1,0.308,0.085,unsure,fail,28405.0,477.0
+tai.money,tai.money,DeFi,2023-05,2023,0,0.044,0.007,fail,fail,2.0,70.0
+tangible-rwa,Tangible RWA,DeFi,2023-01,2023,0,0.012,0.005,fail,fail,0.0,1.0
+tarot,Tarot,DeFi,2023-01,2023,0,0.012,0.006,fail,fail,0.0,2.0
+timeswap-v2,Timeswap V2,DeFi,2023-03,2023,0,0.012,0.005,fail,fail,1.0,1.0
+titi-protocol,TiTi Protocol,DeFi,2023-05,2023,0,0.068,0.008,fail,fail,2.0,52.0
+unlockd-v1,Unlockd V1,DeFi,2023-01,2023,0,0.012,0.007,fail,fail,0.0,1.0
+vaultcraft,VaultCraft,DeFi,2023-11,2023,0,0.086,0.015,fail,fail,16.0,31.0
+wagmi,WAGMI,DEX,2023-09,2023,0,0.012,0.011,fail,fail,0.0,1.0
+wasabi-perps,Wasabi Perps,DeFi,2023-04,2023,0,0.012,0.006,fail,fail,167.0,1.0
+wavesbridge,WavesBridge,Infrastructure,2023-04,2023,1,0.457,0.46,unsure,unsure,57701.0,164999.0
+wildcat-protocol,Wildcat Protocol,DeFi,2023-11,2023,0,0.016,0.004,fail,fail,0.0,4.0
+wombat-exchange,Wombat Exchange,DEX,2023-05,2023,0,0.012,0.505,fail,unsure,169.0,1.0
+yldr,YLDR,DeFi,2023-12,2023,0,0.05,0.009,fail,fail,1.0,9.0
+zeroliquid,ZeroLiquid,DeFi,2023-09,2023,0,0.1,0.012,fail,fail,0.0,93.0
+zksync-era-txbridge,zkSync Era txBridge,Infrastructure,2023-02,2023,1,0.657,0.839,success,success,100167.0,321310.0
+zyfai,ZyFAI,Other,2023-01,2023,0,0.357,0.282,unsure,unsure,835.0,604.0
+3jane-options,3Jane Options,DeFi,2024-05,2024,0,0.397,0.22,unsure,fail,61.0,950.0
+affine-restaking,Affine Restaking,DeFi,2024-07,2024,0,0.14,0.022,unsure,fail,99.0,132.0
+airpuff,AirPuff,DeFi,2024-01,2024,0,0.634,0.63,success,success,2077.0,14259.0
+anvil,Anvil,Other,2024-08,2024,0,0.171,0.312,unsure,unsure,623.0,13.0
+ao-bridge,AO Bridge,Infrastructure,2024-06,2024,0,0.441,0.446,unsure,unsure,374.0,1693.0
+apex-defi,Apex DeFi,DEX,2024-06,2024,0,0.012,0.002,fail,fail,0.0,2.0
+archly-v2,Archly V2,DEX,2024-04,2024,0,0.012,0.003,fail,fail,1.0,3.0
+aspida,Aspida,DeFi,2024-01,2024,0,0.059,0.003,fail,fail,2.0,13.0
+avalon-cedefi,Avalon CeDeFi,Other,2024-07,2024,0,0.121,0.002,unsure,fail,2.0,5.0
+avalon-finance,Avalon Finance,DeFi,2024-07,2024,0,0.027,0.002,fail,fail,0.0,1.0
+avalon-usda,Avalon USDa,DeFi,2024-10,2024,0,0.017,0.004,fail,fail,3.0,7.0
+bakerfi,BakerFi,DeFi,2024-10,2024,0,0.02,0.003,fail,fail,2.0,4.0
+biswap-v3,Biswap V3,DEX,2024-09,2024,0,0.019,0.003,fail,fail,0.0,1.0
+block-analitica,Block Analitica,Other,2024-01,2024,0,0.382,0.253,unsure,fail,139.0,234.0
+ccip,CCIP,Infrastructure,2024-09,2024,0,0.048,0.23,fail,fail,14.0,2.0
+concrete,Concrete,Other,2024-11,2024,0,0.687,0.23,success,fail,1814.0,19858.0
+deq,Deq,DeFi,2024-07,2024,0,0.142,0.18,unsure,fail,108.0,472.0
+dolomite,Dolomite,DeFi,2024-09,2024,1,0.371,0.543,unsure,success,57033.0,16655.0
+doppler-finance,Doppler Finance,Other,2024-08,2024,1,0.155,0.519,unsure,success,1752.0,8.0
+electra,Electra,DeFi,2024-09,2024,0,0.036,0.008,fail,fail,5.0,3.0
+ensuro,Ensuro,DeFi,2024-09,2024,0,0.012,0.003,fail,fail,421.0,1.0
+fira,Fira,DeFi,2024-06,2024,1,0.617,0.649,success,success,1652.0,5536.0
+fluid-lending,Fluid Lending,DeFi,2024-02,2024,1,0.573,0.652,success,success,16110.0,54264.0
+folks-finance-xchain,Folks Finance xChain,DeFi,2024-09,2024,0,0.049,0.004,fail,fail,24.0,10.0
+fortunafi,Fortunafi,DeFi,2024-01,2024,0,0.011,0.003,fail,fail,4.0,2.0
+gammaswap-open-interest,GammaSwap Open Interest,DeFi,2024-05,2024,0,0.021,0.002,fail,fail,1.0,2.0
+goldsand-by-inshallah,Goldsand by InshAllah,DeFi,2024-10,2024,0,0.091,0.004,fail,fail,6.0,30.0
+gondi-v3,Gondi V3,NFT,2024-09,2024,0,0.257,0.197,unsure,fail,386.0,109.0
+goose,Goose,Other,2024-10,2024,0,0.081,0.011,fail,fail,3.0,8.0
+goplus-locker-v2,GoPlus Locker V2,Other,2024-09,2024,0,0.012,0.003,fail,fail,0.0,1.0
+grace,Grace,DeFi,2024-06,2024,0,0.012,0.003,fail,fail,0.0,1.0
+grove-finance,Grove Finance,Other,2024-08,2024,0,0.05,0.002,fail,fail,375.0,4.0
+harmonix-finance,Harmonix Finance,DeFi,2024-07,2024,0,0.015,0.002,fail,fail,0.0,1.0
+hela-bridge,HeLa Bridge,Infrastructure,2024-04,2024,0,0.173,0.007,unsure,fail,1.0,8.0
+hourglass,Hourglass,DeFi,2024-05,2024,0,0.014,0.003,fail,fail,0.0,1.0
+hyperdrive,Hyperdrive,DeFi,2024-06,2024,0,0.034,0.003,fail,fail,0.0,1.0
+k3-capital,K3 Capital,Other,2024-06,2024,1,0.656,0.558,success,success,1903.0,5160.0
+kaio,KAIO,DeFi,2024-07,2024,0,0.015,0.002,fail,fail,0.0,1.0
+kernel-protocol,Kernel Protocol,DeFi,2024-06,2024,0,0.133,0.006,unsure,fail,4.0,157.0
+king-protocol,King Protocol,DeFi,2024-10,2024,1,0.638,0.713,success,success,3880.0,2990.0
+lagoon,Lagoon,Other,2024-11,2024,0,0.302,0.295,unsure,unsure,94.0,60.0
+ledgity-yield,Ledgity Yield,DeFi,2024-06,2024,0,0.073,0.003,fail,fail,14.0,65.0
+levva,Levva,DeFi,2024-05,2024,0,0.021,0.003,fail,fail,1.0,1.0
+llamapay,LlamaPay,DeFi,2024-04,2024,0,0.018,0.003,fail,fail,3.0,7.0
+locus-finance,Locus Finance,DeFi,2024-01,2024,0,0.091,0.003,fail,fail,11.0,27.0
+lombard-lbtc,Lombard LBTC,Other,2024-12,2024,0,0.012,0.002,fail,fail,0.0,5.0
+lyvefinance,LyveFinance,DeFi,2024-01,2024,0,0.021,0.002,fail,fail,0.0,1.0
+marginal,Marginal,DeFi,2024-07,2024,0,0.015,0.002,fail,fail,0.0,1.0
+mev-capital,MEV Capital,Other,2024-07,2024,0,0.377,0.261,unsure,fail,750.0,117.0
+mim-swap,MIM Swap,DEX,2024-08,2024,0,0.013,0.002,fail,fail,0.0,1.0
+mind-network,Mind Network,Other,2024-07,2024,0,0.088,0.019,fail,fail,0.0,8.0
+mint-club-v2,Mint Club V2,DeFi,2024-01,2024,0,0.017,0.003,fail,fail,70.0,6.0
+mitosis,Mitosis,Other,2024-04,2024,0,0.528,0.454,unsure,unsure,998.0,1208.0
+monroe-protocol,Monroe Protocol,DeFi,2024-03,2024,0,0.011,0.003,fail,fail,0.0,1.0
+moonthat,moonthat,DeFi,2024-09,2024,0,0.011,0.002,fail,fail,0.0,8.0
+multichainz,MultichainZ,DeFi,2024-05,2024,0,0.022,0.003,fail,fail,0.0,33.0
+napier,Napier,DeFi,2024-06,2024,0,0.022,0.003,fail,fail,5.0,1.0
+nodedao,NodeDAO,DeFi,2024-03,2024,0,0.011,0.002,fail,fail,0.0,1.0
+noon,Noon,DeFi,2024-10,2024,0,0.041,0.049,fail,fail,355.0,4.0
+nucleus,Nucleus,DeFi,2024-08,2024,0,0.5,0.744,unsure,success,959.0,1639.0
+olive-network,Olive Network,DeFi,2024-03,2024,0,0.351,0.197,unsure,fail,7.0,630.0
+opal-defi,Opal DeFi,DeFi,2024-03,2024,0,0.014,0.003,fail,fail,1.0,13.0
+ora-protocol,Ora Protocol,DeFi,2024-07,2024,0,0.479,0.124,unsure,fail,16.0,2356.0
+orderly-bridge,Orderly Bridge,Infrastructure,2024-06,2024,0,0.289,0.077,unsure,fail,49.0,109.0
+origami-finance,Origami Finance,DeFi,2024-05,2024,0,0.016,0.003,fail,fail,38.0,18.0
+otsea,OTSea,DEX,2024-04,2024,0,0.076,0.005,fail,fail,17.0,77.0
+pell-network,Pell Network,DeFi,2024-08,2024,0,0.023,0.002,fail,fail,0.0,7.0
+raindex,Raindex,DEX,2024-02,2024,0,0.012,0.002,fail,fail,3.0,7.0
+reservoir-protocol,Reservoir Protocol,DeFi,2024-08,2024,0,0.024,0.002,fail,fail,18.0,3.0
+ring-few,Ring Few,Infrastructure,2024-07,2024,0,0.012,0.013,fail,fail,1.0,3.0
+ring-swap,Ring Swap,DEX,2024-07,2024,0,0.011,0.002,fail,fail,2.0,4.0
+salty.io,Salty.IO,DEX,2024-04,2024,0,0.163,0.002,unsure,fail,7.0,184.0
+sandclock,SandClock,DeFi,2024-04,2024,0,0.024,0.002,fail,fail,2.0,30.0
+satlayer,SatLayer,Other,2024-04,2024,1,0.338,0.71,unsure,success,1899.0,111.0
+seer,Seer,DeFi,2024-10,2024,0,0.011,0.003,fail,fail,0.0,3.0
+seneca,Seneca,DeFi,2024-02,2024,0,0.011,0.002,fail,fail,0.0,18.0
+sentora-curator,Sentora Curator,Other,2024-06,2024,0,0.05,0.002,fail,fail,0.0,3.0
+solv-basis-trading,Solv Basis Trading,Other,2024-06,2024,0,0.666,0.433,success,unsure,1456.0,91761.0
+sonic-gateway,Sonic Gateway,Infrastructure,2024-12,2024,0,0.687,0.504,success,unsure,240.0,6706.0
+sophon-farm,Sophon Farm,DeFi,2024-06,2024,0,0.478,0.624,unsure,success,0.0,3929.0
+spectra-v2,Spectra V2,DeFi,2024-04,2024,0,0.256,0.003,unsure,fail,7.0,201.0
+stablehodl,StableHodl,DeFi,2024-04,2024,0,0.025,0.002,fail,fail,0.0,3.0
+stabull-finance,Stabull Finance,DEX,2024-05,2024,0,0.013,0.002,fail,fail,0.0,1.0
+synstation,SynStation,DeFi,2024-08,2024,0,0.049,0.003,fail,fail,0.0,11.0
+termfinance-vaults,TermFinance Vaults,DeFi,2024-12,2024,0,0.457,0.032,unsure,fail,12.0,1016.0
+termmax,TermMax,DeFi,2024-05,2024,0,0.06,0.002,fail,fail,4.0,43.0
+tymio,TYMIO,DeFi,2024-04,2024,0,0.033,0.003,fail,fail,5.0,13.0
+ufarm-digital-v1,UFarm Digital V1,Other,2024-03,2024,0,0.277,0.126,unsure,fail,85.0,141.0
+ultrayield-curator,UltraYield Curator,Other,2024-03,2024,1,0.012,0.004,fail,fail,1191.0,1.0
+vector-reserve,Vector Reserve,DeFi,2024-01,2024,0,0.423,0.106,unsure,fail,60.0,2641.0
+veda,Veda,Other,2024-04,2024,1,0.483,0.816,unsure,success,6065.0,2546.0
+velvet-v3,Velvet V3,DeFi,2024-09,2024,0,0.045,0.002,fail,fail,3.0,4.0
+venombridge,VenomBridge,Infrastructure,2024-03,2024,0,0.354,0.089,unsure,fail,53.0,1189.0
+venus-isolated-pools,Venus Isolated Pools,DeFi,2024-01,2024,0,0.066,0.007,fail,fail,25.0,12.0
+whales-market,Whales Market,Other,2024-01,2024,0,0.591,0.616,success,success,186.0,3007.0
+yieldflow-yield-farming,YieldFlow Yield Farming,DeFi,2024-07,2024,0,0.09,0.007,fail,fail,73.0,47.0
+yieldnest,YieldNest,Other,2024-08,2024,0,0.03,0.003,fail,fail,0.0,1.0
+zircuit,Zircuit,Infrastructure,2024-07,2024,0,0.411,0.484,unsure,unsure,384.0,2193.0
+zivoe,Zivoe,DeFi,2024-07,2024,0,0.02,0.003,fail,fail,1.0,1.0

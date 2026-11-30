@@ -115,6 +115,9 @@ export function Layout() {
             ))}
           </nav>
           <PipelineBadge />
+          {import.meta.env.BASE_URL !== '/' && (
+            <a className="nav-link" href="/" title="Back to the main dashboard">← Main dashboard</a>
+          )}
         </div>
       </header>
 

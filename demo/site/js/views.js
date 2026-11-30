@@ -10,6 +10,7 @@ function vHome(){
       <div class="s-wcard"><div class="s-wcard-h"><span>At a glance</span></div>
         ${facts.map(f=>`<div class="s-fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}
 </div></section>
+    ${xHomeGuide()}
     <div class="s-sec"><h2>The whole market, <span class="nowrap">${D.meta.panel_start.slice(0,4)} – ${D.meta.panel_end.slice(0,4)}</span></h2><span class="h-tog" role="tablist" aria-label="Measure">${Object.entries(HM).map(([k,[l]])=>`<button class="${(HM[S.hm]?S.hm:"wallets")===k?"on":""}" data-hm="${k}" aria-pressed="${(HM[S.hm]?S.hm:"wallets")===k}">${l}</button>`).join("")}</span>${marketStory()}</div>
     ${marketSwipe()}
     <div class="s-sec"><h2>Read the ecosystem in three layers</h2><span class="s-mono">Market › Category › DApp</span></div>
@@ -21,14 +22,7 @@ function vHome(){
       <div class="tb-p"><div class="tb-hrow"><span class="s-mono tb-h">Saved cards</span><button class="fold-more tb-play" data-go="wall"><span>See all of today</span><i>›</i></button></div>${wallTank("tank")}</div>
       <div class="tb-p"><div class="tb-hrow"><span class="s-mono tb-h">Top scores today</span><button class="fold-more tb-play" data-go="game"><span>Play the game</span><i>›</i></button></div>${podium()}</div>
     </div>
-    <div class="s-sec"><h2>More ways in</h2></div>
-    <div class="h-more">
-      <div class="h-way h-way-q"><svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 8h16M10 13h16M10 18h16M10 23h12"/></g><g fill="currentColor"><circle cx="5.5" cy="8" r="1.4"/><circle cx="5.5" cy="13" r="1.4"/><circle cx="5.5" cy="18" r="1.4"/><circle cx="5.5" cy="23" r="1.4"/></g></svg><b>The six questions</b><p>One question at a time, each answered for the era you pick.</p><button class="h-arrow" data-go="qindex" aria-label="Open The six questions">→</button></div>
-      <div class="h-way"><svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="6" width="11" height="20" rx="2"/><rect x="18" y="6" width="11" height="20" rx="2"/><path d="M6 11.5h5M6 16h3M6 20.5h4.5M21 11.5h3M21 16h5M21 20.5h2.5"/></g></svg><b>Compare</b><p>Line up to three DApps side by side, question by question.</p><button class="h-arrow" data-go="compare" aria-label="Open Compare">→</button></div>
-      <div class="h-way"><svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 4v6M16 22v6M4 16h6M22 16h6"/><circle cx="16" cy="16" r="3.2"/></g><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="25" cy="9" r="1.6"/><circle cx="9" cy="25" r="1.6"/><circle cx="24" cy="24" r="1.6"/></g></svg><b>Neighbours</b><p>Place your own numbers on the map and see which DApps looked like yours.</p><button class="h-arrow" data-go="pick" data-tab="enter" data-start-diag="1" aria-label="Open Neighbours">→</button></div>
-      <div class="h-way"><svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="22" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="24" r="1.6"/><circle cx="26" cy="20" r="1.6"/><circle cx="8" cy="7" r="1.6"/></g><circle cx="22" cy="10" r="2.2" fill="#CF4500"/><circle cx="22" cy="10" r="5.5" fill="none" stroke="#CF4500" stroke-width="1.6"/></svg><b>Game</b><p>Two numbers per dot, three levels: can you spot the DApps that lasted?</p><button class="h-arrow" data-go="game" aria-label="Open Game">→</button></div>
-    </div>
-    <div class="srt-dots h-moredots" aria-label="More ways in">${[0,1,2,3].map(i=>`<button class="${i?"":"on"}" data-act="hmdot" data-i="${i}" aria-label="Card ${i+1}"></button>`).join("")}</div>
+    ${xHomeVs()}
 </main>`;
 }
 /* Home: total monthly active wallets across every DApp, with the Terra and Dencun breaks marked */

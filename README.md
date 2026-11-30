@@ -8,6 +8,7 @@ An end-to-end data engineering and analytics pipeline that measures **real usage
 
 ## Table of Contents
 
+- [The dashboard (final deliverable)](#the-dashboard-final-deliverable)
 - [Why this project](#why-this-project)
 - [Research questions](#research-questions)
 - [Architecture](#architecture)
@@ -22,6 +23,27 @@ An end-to-end data engineering and analytics pipeline that measures **real usage
 - [Roadmap](#roadmap)
 
 ---
+
+## The dashboard (final deliverable)
+
+One web application with three parts, shipped with the curated dataset:
+
+| Part | Where | What it is |
+|------|-------|-----------|
+| **Dashboard** | `/` (`demo/site/`) | Explore the market by category, search all 601 DApps, read the six research questions, see how the model predicts, and play *You vs the model* |
+| **Dataset explorer** | `/explorer/` (`dashboard/frontend/`) | Raw tables, schema, and the v1 vs v2 data comparison |
+| **APIs** | `/api/...`, docs at `/docs` (`dashboard/backend/`) | Data APIs over the curated dataset (DuckDB) and model APIs (`/api/model/summary`, `/predictions`, `/forecast`, `/dapp/{slug}`) |
+
+Run it with Docker:
+
+```bash
+docker build -t dapp-dashboard .
+docker run -p 8000:8000 dapp-dashboard      # open http://localhost:8000
+```
+
+**[DEPLOY.md](DEPLOY.md)** covers every option in detail: from source, Docker image, AWS AMI with an ECS cluster (preferred), and ECS Fargate. The dashboard's own design and content rules are in [demo/README.md](demo/README.md).
+
+The site is organised so a first-time visitor can find everything: seven places in the top bar (Home, Explore, Questions, Model, Play, Method, About), a **Guide** button on every page that lists every page and what it is for, and a *Find your way* section on Home.
 
 ## Why this project
 
@@ -68,8 +90,12 @@ flowchart LR
 ├── dapp_data/                     # v1 outputs (DuckDB + CSVs)
 ├── dapp_data_v2/                  # v2 outputs (registry, contract map, activity, panel, lifecycle)
 ├── eda/                           # Exploratory analysis
-├── model/                         # Prediction modeling
-└── dashboard/                     # Dashboard for exploring results
+├── model/                         # Prediction modeling (v3 nested ensemble; see model/README.md)
+├── demo/                          # The dashboard site (demo/site) and the scripts that build its data
+├── dashboard/                     # Backend APIs (FastAPI) and the dataset explorer (React)
+├── deploy/aws/                    # AMI (Packer), ECS cluster (CloudFormation) and Fargate deployment
+├── Dockerfile, docker-compose.yml # The deployable image: dashboard + APIs + curated dataset
+└── DEPLOY.md                      # How to deploy, three ways
 ```
 
 ## Data sources
@@ -193,7 +219,8 @@ All v2 outputs are written to `dapp_data_v2/`.
 
 ## Roadmap
 
-- [ ] Finalize and benchmark the growing vs. flash prediction model
-- [ ] Publish dashboard views for concentration, category trends, and lifecycles
+- [x] Finalize and benchmark the prediction model (v3 nested ensemble, `model/README.md`)
+- [x] Publish dashboard views for concentration, category trends, and lifecycles
+- [x] Package the dashboard, APIs and curated dataset for deployment (Docker, AMI, ECS)
 - [ ] Extend seed coverage to more non-DeFiLlama apps
 - [ ] Add tests and a sample dataset for reproducibility
