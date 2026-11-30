@@ -139,6 +139,23 @@ FEATURE_COLS_PLUS_WALLET_TOKEN = FEATURE_COLS_PLUS_WALLET + TOKEN_FEATURES
 FEATURE_COLS_PLUS_WALLET_TVL_TOKEN = FEATURE_COLS_PLUS_WALLET_TVL + TOKEN_FEATURES
 CAT_COLS = ["category_group"]
 
+# Ethereum market trend over the window and the "market seems to be going up" outlook
+# at its end (market_trend/build_market_trend.py). Uses data up to month k-1 only.
+MARKET_TREND_BY_K = Path(__file__).resolve().parent / "market_trend" / "data" / "market_trend_by_k.csv"
+MARKET_TREND_FEATURES = [
+    "mkt_eth_trend_window", "mkt_wallet_trend_window", "mkt_tvl_trend_window",
+    "mkt_fng_window", "mkt_trend_votes_end", "mkt_trend_dir",
+    "mkt_outlook_score", "mkt_outlook_up",
+]
+# FinBERT sentiment of Ethereum news and of scraped DApp articles
+# (news_sentiment/build_sentiment_features.py)
+TF_SENTIMENT_BY_K = Path(__file__).resolve().parent / "news_sentiment" / "data" / "dapp_sentiment_by_k.csv"
+TF_SENTIMENT_FEATURES = [
+    "tf_eth_sent", "tf_eth_neg_share", "tf_eth_sent_trend",
+    "tf_dapp_log_articles_window", "tf_dapp_log_articles_pre6m", "tf_dapp_log_outlets_window",
+    "tf_dapp_sent_window", "tf_dapp_neg_share_window", "tf_dapp_sent_pre6m",
+]
+
 OFFCHAIN_BY_K = (
     __import__("pathlib").Path(__file__).resolve().parent
     / "dapp_offchain"
@@ -437,7 +454,37 @@ def build_dataset(
     ds = merge_wallet(ds, k)
     ds = merge_tvl(ds, k)
     ds = merge_token(ds, k)
+    ds = merge_market_trend(ds, k)
+    ds = merge_tf_sentiment(ds, k)
     return ds
+
+
+def _merge_by_k(ds: pd.DataFrame, k: int, path: Path, cols: list[str], hint: str) -> pd.DataFrame:
+    """Left-join a (slug, k) feature table; idempotent, blanks stay NaN."""
+    ds = ds.drop(columns=[c for c in cols if c in ds.columns])
+    if not path.exists():
+        print(f"  warn: missing {path.name}; columns will be NaN (run {hint})")
+        for c in cols:
+            ds[c] = np.nan
+        return ds
+    t = pd.read_csv(path)
+    t = t[t["k"] == k]
+    for c in cols:
+        if c not in t.columns:
+            t[c] = np.nan
+    if "k" not in ds.columns:
+        ds = ds.assign(k=k)
+    return ds.merge(t[["slug", "k", *cols]], on=["slug", "k"], how="left")
+
+
+def merge_market_trend(ds: pd.DataFrame, k: int) -> pd.DataFrame:
+    return _merge_by_k(ds, k, MARKET_TREND_BY_K, MARKET_TREND_FEATURES,
+                       "model/market_trend/build_market_trend.py")
+
+
+def merge_tf_sentiment(ds: pd.DataFrame, k: int) -> pd.DataFrame:
+    return _merge_by_k(ds, k, TF_SENTIMENT_BY_K, TF_SENTIMENT_FEATURES,
+                       "model/news_sentiment/build_sentiment_features.py")
 
 
 def merge_token(ds: pd.DataFrame, k: int) -> pd.DataFrame:

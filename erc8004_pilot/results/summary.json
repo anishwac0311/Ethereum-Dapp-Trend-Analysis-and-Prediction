@@ -1,0 +1,114 @@
+{
+  "latest_block": 26524285,
+  "data_through": "2026-11-29",
+  "n_agents": 56813,
+  "n_owners": 11045,
+  "owner_top10_share": 0.5777374896590569,
+  "owner_gini": 0.7938178285807154,
+  "owner_max_agents": 16341,
+  "share_registered_first_day": 0.2555401052575995,
+  "uri_scheme_share": {
+    "https": 0.405,
+    "empty": 0.3527,
+    "data": 0.1761,
+    "other": 0.0466,
+    "ipfs": 0.0194,
+    "http": 0.0002
+  },
+  "n_feedback": 38185,
+  "n_clients": 794,
+  "agents_with_feedback_share": 0.0475947406403464,
+  "top_client_share": 0.90438653921697,
+  "top3_client_share": 0.9463139976430536,
+  "n_bulk_raters": 6,
+  "bulk_feedback_share": 0.9612675134215006,
+  "feedback_from_agent_owners_share": 0.013539347911483568,
+  "top_tags": {
+    "verification:checks": 13201,
+    "verification:structural": 12073,
+    "review:submission": 9260,
+    "trust": 856,
+    "liveness": 436,
+    "quality": 417,
+    "(none)": 387,
+    "starred": 341,
+    "reachable": 268,
+    "responseTime": 187
+  },
+  "agents_with_organic_feedback_share": 0.0032386953690176543,
+  "n_label_eligible": 34110,
+  "label_eligible_cohorts": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "base_rate_sustained": 0.00035180299032541777,
+  "base_rate_3clients": 0.0010847258868367047,
+  "n_pos_sustained": 12,
+  "n_pos_3clients": 37,
+  "model_eval": [
+    {
+      "target": "y_sustained",
+      "model": "base",
+      "n": 7536,
+      "n_pos": 9,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.6454,
+      "pr_auc": 0.0942,
+      "base_rate": 0.0012
+    },
+    {
+      "target": "y_sustained",
+      "model": "lr",
+      "n": 7536,
+      "n_pos": 9,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.6753,
+      "pr_auc": 0.0056,
+      "base_rate": 0.0012
+    },
+    {
+      "target": "y_sustained",
+      "model": "hgb",
+      "n": 7536,
+      "n_pos": 9,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.7622,
+      "pr_auc": 0.0033,
+      "base_rate": 0.0012
+    },
+    {
+      "target": "y_3clients",
+      "model": "base",
+      "n": 7536,
+      "n_pos": 7,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.8496,
+      "pr_auc": 0.6193,
+      "base_rate": 0.0009
+    },
+    {
+      "target": "y_3clients",
+      "model": "lr",
+      "n": 7536,
+      "n_pos": 7,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.7258,
+      "pr_auc": 0.6907,
+      "base_rate": 0.0009
+    },
+    {
+      "target": "y_3clients",
+      "model": "hgb",
+      "n": 7536,
+      "n_pos": 7,
+      "val_months": "2026-02,2026-04,2026-05",
+      "auc": 0.8917,
+      "pr_auc": 0.7151,
+      "base_rate": 0.0009
+    }
+  ]
+}

@@ -7,3 +7,4 @@ data/*
 !data/live_archive.csv
 reports/
 *.log
+!data/dapp_sentiment_by_k.csv

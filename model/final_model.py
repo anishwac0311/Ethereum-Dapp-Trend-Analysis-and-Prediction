@@ -181,7 +181,7 @@ def production(k, oof, bands):
             if c not in new.columns:
                 new[c] = np.nan
         new = merge_user_history(new, k)
-        rows = it.add_lags(pf.build_rows(k, load_panel(), annotate_lifecycle(load_lifecycle(), load_static())), k)
+        rows = it.add_market(it.add_lags(pf.build_rows(k, load_panel(), annotate_lifecycle(load_lifecycle(), load_static())), k))
         ctx = {"rows": rows, "k": k}
         reg = it.experiments()
         ps = {}

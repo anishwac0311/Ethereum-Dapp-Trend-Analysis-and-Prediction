@@ -1,0 +1,2 @@
+# raw daily downloads are small and public; keep everything in data/ except caches
+__pycache__/

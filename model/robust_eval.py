@@ -35,7 +35,8 @@ from baselines import precision_at_frac
 from common import MODEL, annotate_lifecycle, load_lifecycle, load_panel, load_static, savefig, savetable, setup_style
 from features import (FEATURE_COLS, FEATURE_COLS_PLUS_WALLET, FEATURE_COLS_PLUS_WALLET_TOKEN,
                       FEATURE_COLS_PLUS_WALLET_TVL, FEATURE_COLS_PLUS_WALLET_TVL_TOKEN,
-                      TOKEN_FEATURES, TVL_FEATURES, WALLET_FEATURES, build_dataset)
+                      TOKEN_FEATURES, TVL_FEATURES, WALLET_FEATURES, build_dataset,
+                      merge_market_trend, merge_tf_sentiment)
 from labels import GRID_ABS, GRID_REL, TIERS, soft_label, success_tier, sustained_at
 import panel_forecast as pf
 
@@ -53,6 +54,9 @@ FC_FEATURES = ["fc_median", "fc_iqr", "fc_p_ref"]
 def load_dataset(k: int) -> pd.DataFrame:
     path = MODEL / "tables" / f"dataset_k{k}.csv"
     ds = pd.read_csv(path) if path.exists() else build_dataset(k)
+    # market-trend and transformer-sentiment tables are re-joined every load, so a cached
+    # dataset picks up rebuilt feature files without re-running features.py
+    ds = merge_tf_sentiment(merge_market_trend(ds, k), k)
     if "launch_month" in ds.columns:
         ds["launch_month"] = pd.to_datetime(ds["launch_month"], errors="coerce")
     ds = ds[ds["eligible_12m"].astype(bool) & ~ds["left_censored"].astype(bool)].copy()

@@ -114,3 +114,67 @@ python live_report.py --llm        # Claude scoring; pip install anthropic, set 
 ```
 
 Each live run also appends to `data/live_archive.csv`. Over time this builds a corpus of real, minute-dated headlines that can replace slug headlines when the model is retrained.
+
+## Transformer sentiment pipeline (v2)
+
+The lexicon in `score.py` is fast and reproducible, but it misreads headlines (for example "10% gains levy" as positive). Version 2 adds a third-party transformer model and a scraper, so DApp sentiment comes from the article text, not only from rebuilt headlines.
+
+| File | Role |
+|---|---|
+| `transformer_sentiment.py` | Scores text with Hugging Face models on CPU and caches every score in `data/tf_cache/` |
+| `scrape_dapp_articles.py` | Finds articles about each DApp, scrapes them, and keeps the sentences that name the DApp |
+| `build_sentiment_features.py` | Turns the scores into leakage-safe features per (slug, k): `data/dapp_sentiment_by_k.csv` |
+
+### Models
+
+| Name | Hugging Face id | Trained on | Use |
+|---|---|---|---|
+| `finbert` (default) | `ProsusAI/finbert` | Financial news (Financial PhraseBank) | News headlines and article sentences |
+| `cryptobert` | `ElKulako/cryptobert` | 3.2M crypto social-media posts | Social text. On news headlines it stays near neutral, so it isn't the default |
+| `ensemble` | both | | Mean of the two scores |
+
+Each text gets `p_neg`, `p_neu`, `p_pos` and `score = p_pos − p_neg` in [−1, 1]. FinBERT is licensed CC BY-NC-SA 4.0 (non-commercial), which is fine for this research project.
+
+### Data sources
+
+| Source | What it adds | Status |
+|---|---|---|
+| Existing corpus (Cointelegraph, The Block, EF blog) | ~7k article↔DApp matches | Cointelegraph and EF blog bodies are scraped. The Block returns 403 to automated clients, so its articles keep the headline only |
+| GDELT DOC 2.0 API | Global news index from 2017, queried per DApp from 6 months before launch to 9 months after | Implemented and cached. It was rate-limiting this network during the build, so re-run discovery later to fill it in |
+| Google News RSS | Current headlines per DApp (outlet + date) | `--discover gnews`. Links are redirects, so headlines only |
+| Crypto Fear & Greed Index | Daily market sentiment from 2018 | Used in `market_trend/` |
+
+### Scraper rules
+
+- `robots.txt` is checked and respected for every domain.
+- At most one request every 3 s per domain.
+- A domain that answers 403/429/503 is dropped for the rest of the run. Bot checks are never worked around.
+- Pages over 3 MB and non-HTML responses are skipped.
+- Every URL's result (text or failure) is cached, so runs resume and never fetch a URL twice.
+- Text, title and publish date are extracted with `trafilatura`.
+- Full article text stays in the local cache (not in Git). Only per-window features are committed.
+
+### Features (`data/dapp_sentiment_by_k.csv`)
+
+| Column | Meaning |
+|---|---|
+| `tf_eth_sent` | Mean FinBERT score of Ethereum news in the window, one article per event |
+| `tf_eth_neg_share` | Share of those articles scored negative |
+| `tf_eth_sent_trend` | Last window month minus the 3 months before launch |
+| `tf_dapp_log_articles_window`, `tf_dapp_log_articles_pre6m` | Articles naming the DApp in the window and in the 6 months before launch |
+| `tf_dapp_log_outlets_window` | Distinct outlets covering the DApp in the window |
+| `tf_dapp_sent_window`, `tf_dapp_neg_share_window`, `tf_dapp_sent_pre6m` | FinBERT score of the sentences that name the DApp (headline when no body) |
+
+### Run
+
+```powershell
+.\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python -m pip install transformers trafilatura feedparser
+cd model\news_sentiment
+..\..\.venv\Scripts\python transformer_sentiment.py --demo
+..\..\.venv\Scripts\python transformer_sentiment.py --corpus           # ~75 min on CPU, cached
+..\..\.venv\Scripts\python scrape_dapp_articles.py --discover corpus gdelt
+..\..\.venv\Scripts\python scrape_dapp_articles.py --fetch            # hours; resumable
+..\..\.venv\Scripts\python scrape_dapp_articles.py --build
+..\..\.venv\Scripts\python build_sentiment_features.py
+```

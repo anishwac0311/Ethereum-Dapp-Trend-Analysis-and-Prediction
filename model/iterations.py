@@ -13,6 +13,11 @@ Iterations (see MODEL_REPORT.md, "Modelling journey"):
   3  classifier variety: random forest, extra trees, shallow / monotone HGB, spline GAM
   4  new features: users' on-chain history and economic value (user_history_features.py)
   5  ensembles: rank average, LOFO-stacked logistic meta-model
+  6  market trend + transformer sentiment: Ethereum market up/down during the window and
+     the "still going up" outlook at its end (market_trend/), FinBERT sentiment of Ethereum
+     news and of scraped DApp articles (news_sentiment/). Panel forecasters with market
+     inputs are trained only on origins whose target window ended before the validation
+     launches ("purged"), so they cannot learn how a calendar month turned out.
 
 Metrics per model (pooled over 396 DApps at k=3):
   ROC-AUC, PR-AUC at the reference cell, grid-mean PR-AUC over 15 cells, Spearman with
@@ -46,7 +51,7 @@ from sklearn.preprocessing import OneHotEncoder, SplineTransformer, StandardScal
 import panel_forecast as pf
 from common import MODEL, annotate_lifecycle, load_lifecycle, load_panel, load_static, savetable
 from features import (CAT_COLS, FEATURE_COLS, FEATURE_COLS_PLUS_WALLET,
-                      FEATURE_COLS_PLUS_WALLET_TVL)
+                      FEATURE_COLS_PLUS_WALLET_TVL, MARKET_TREND_FEATURES, TF_SENTIMENT_FEATURES)
 from labels import GRID_ABS, GRID_REL
 from robust_eval import (REF_ABS, REF_REL, _cols, expanding_folds, fit_hard, fit_soft,
                          fit_szabo, grid_labels, grid_scores, load_dataset, paired_bootstrap,
@@ -212,6 +217,38 @@ def panel_model(factory):
         out = gaussian_cells(f["mu"].values, f["sig"].values, f["wmax"].values)
         out["mu"] = f["mu"].values
         return out
+    return fn
+
+
+MARKET_MONTHLY_CSV = MODEL / "market_trend" / "data" / "market_monthly.csv"
+MKT_ORIGIN = ["mkt_eth_ret_3m", "mkt_wallet_ret_3m", "mkt_tvl_ret_3m", "mkt_fng_chg_3m",
+              "mkt_fng", "mkt_trend_votes", "mkt_outlook_score"]
+
+
+def add_market(rows: pd.DataFrame) -> pd.DataFrame:
+    """Market state at each origin month (known at that month: market_trend/)."""
+    if not MARKET_MONTHLY_CSV.exists():
+        for c in MKT_ORIGIN:
+            rows[c] = np.nan
+        return rows
+    m = pd.read_csv(MARKET_MONTHLY_CSV, parse_dates=["month"])[["month", *MKT_ORIGIN]]
+    rows = rows.drop(columns=[c for c in MKT_ORIGIN if c in rows.columns])
+    rows["month"] = pd.to_datetime(rows["month"])
+    return rows.merge(m, on="month", how="left")
+
+
+def purged_panel_model(factory):
+    """Panel model trained only on origins whose target window ends before the first
+    validation scoring month, so time-varying (market) inputs cannot leak outcomes."""
+    inner = panel_model(factory)
+
+    def fn(tr, va, ctx):
+        rows, k = ctx["rows"], ctx["k"]
+        _, h_hi = pf.horizon(k)
+        cutoff = pd.Timestamp(pd.to_datetime(va["launch_month"]).min()) + pd.DateOffset(months=k - 1)
+        tgt_end = pd.to_datetime(rows["month"]) + pd.to_timedelta(31 * h_hi, unit="D")
+        keep = ~rows["slug"].isin(set(tr["slug"])) | (tgt_end < cutoff)
+        return inner(tr, va, {**ctx, "rows": rows[keep]})
     return fn
 
 
@@ -417,6 +454,18 @@ def wallet_hist_cols():
     return list(FEATURE_COLS_PLUS_WALLET) + list(USER_HISTORY_FEATURES)
 
 
+def market_cols():
+    return list(FEATURE_COLS_PLUS_WALLET) + list(MARKET_TREND_FEATURES)
+
+
+def sent_cols():
+    return list(FEATURE_COLS_PLUS_WALLET) + list(TF_SENTIMENT_FEATURES)
+
+
+def market_sent_cols():
+    return list(FEATURE_COLS_PLUS_WALLET) + list(MARKET_TREND_FEATURES) + list(TF_SENTIMENT_FEATURES)
+
+
 def experiments() -> dict[str, tuple[int, str, Callable]]:
     E = {
         "szabo_huberman": (0, "1 feature: log wallets in month k-1", lambda tr, va, c: fit_szabo(tr, va)),
@@ -475,6 +524,23 @@ def experiments() -> dict[str, tuple[int, str, Callable]]:
                 lambda: RandomForestClassifier(n_estimators=500, min_samples_leaf=5, max_features=0.3,
                                                n_jobs=-1, random_state=42), wallet_hist_cols, soft=True)),
         })
+    E.update({
+        "hgb_soft_market": (6, "soft HGB + wallet + market trend / outlook", hgb_soft_custom(market_cols)),
+        "hgb_soft_sent": (6, "soft HGB + wallet + FinBERT sentiment", hgb_soft_custom(sent_cols)),
+        "hgb_soft_market_sent": (6, "soft HGB + wallet + market trend + FinBERT sentiment",
+                                 hgb_soft_custom(market_sent_cols)),
+        "ar_resid_hgb_market_sent": (6, "panel AR + boosted correction incl. market + sentiment",
+                                     ar_residual(market_sent_cols, boosted=True)),
+        "panel_hgb_lags_purged": (6, "boosted forecaster + lags, purged training (no market)",
+                                  purged_panel_model(lambda k: PanelRidge(hetero=True, boosted=True,
+                                                                          extra=LAGS))),
+        "panel_hgb_lags_market": (6, "boosted forecaster + lags + market state at origin, purged",
+                                  purged_panel_model(lambda k: PanelRidge(hetero=True, boosted=True,
+                                                                          extra=LAGS + MKT_ORIGIN))),
+        "panel_ridge_lags_market": (6, "ridge forecaster + lags + market state at origin, purged",
+                                    purged_panel_model(lambda k: PanelRidge(hetero=True,
+                                                                            extra=LAGS + MKT_ORIGIN))),
+    })
     return E
 
 
@@ -597,7 +663,7 @@ def run(k: int, only: list[int] | None, n_boot: int) -> pd.DataFrame:
         from user_history_features import merge_user_history
         ds = merge_user_history(ds, k)
     rows = pf.build_rows(k, load_panel(), annotate_lifecycle(load_lifecycle(), load_static()))
-    rows = add_lags(rows, k)
+    rows = add_market(add_lags(rows, k))
     ctx = {"rows": rows, "k": k}
     E = {n: e for n, e in experiments().items() if only is None or e[0] == 0 or e[0] in only}
     print(f"\n== iterations k={k}: {len(ds)} DApps, {len(E)} experiments ==")
