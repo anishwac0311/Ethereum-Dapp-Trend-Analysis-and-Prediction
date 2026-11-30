@@ -1,0 +1,19 @@
+chain,stage,agents,representatives,operators
+all,registered,107265,55107,20642
+all,has URI,69593,49539,15402
+all,valid JSON file,34419,22274,10305
+all,declares a service,12244,8114,2524
+all,MCP/A2A answers today,1292,728,141
+all,any genuine counterparty (ever in data),1794,1398,824
+base,registered,60316,32243,13417
+base,has URI,40437,27069,8359
+base,valid JSON file,20395,12603,5872
+base,declares a service,8732,5822,2214
+base,MCP/A2A answers today,885,400,118
+base,any genuine counterparty (ever in data),1664,1306,755
+eth,registered,46949,22864,7731
+eth,has URI,29156,22470,7409
+eth,valid JSON file,14024,9671,4606
+eth,declares a service,3512,2292,408
+eth,MCP/A2A answers today,407,328,39
+eth,any genuine counterparty (ever in data),130,92,85

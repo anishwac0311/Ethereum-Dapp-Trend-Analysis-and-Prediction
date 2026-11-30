@@ -1,0 +1,58 @@
+{
+  "chains": [
+    "base",
+    "eth"
+  ],
+  "data_end": "2026-11-30",
+  "window_days": 30,
+  "label_days": [
+    90,
+    180
+  ],
+  "n_agents": 107265,
+  "n_owners": 22789,
+  "owner_gini": 0.7651794836490581,
+  "n_operators": 20642,
+  "n_representatives": 55107,
+  "n_feedback": 724885,
+  "feedback_genuine_share": 0.21472509432530676,
+  "feedback_flag_share": {
+    "revoked": 0.0003228098250067252,
+    "bulk": 0.20509736027093953,
+    "template": 0.5480634859322513,
+    "own_operator": 0.009186284721024715,
+    "ring": 0.18280140987880836,
+    "lockstep": 0.010998986046062479,
+    "cohort": 0.011676334866909924,
+    "burst": 0.016151527483669822
+  },
+  "n_x402_payments_attributed": 178665,
+  "n_counterparty_events": 199498,
+  "n_eligible_reps": 38777,
+  "eligible_cohorts": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "base_rates": {
+    "y_sustained": 0.0013925780746318695,
+    "y_sustained_alive": 0.0001289424143177657,
+    "y_retained": 0.004461407535394693,
+    "y_soft": 0.0015180109775647954
+  },
+  "n_pos": {
+    "y_sustained": 54,
+    "y_sustained_alive": 5,
+    "y_retained": 173
+  },
+  "tiers": {
+    "0.0": 38007,
+    "1.0": 574,
+    "2.0": 142,
+    "3.0": 41,
+    "4.0": 13
+  }
+}

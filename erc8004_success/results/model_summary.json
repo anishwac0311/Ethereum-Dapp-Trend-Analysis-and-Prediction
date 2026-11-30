@@ -1,0 +1,186 @@
+{
+  "eval": [
+    {
+      "model": "persistence",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.6341,
+      "pr_auc_target": 0.0362,
+      "pr_auc_sustained": 0.0679,
+      "grid_mean_pr_auc": 0.0763,
+      "precision_at_k": 0.0828,
+      "pr_auc_alive": 0.0214,
+      "spearman_log_cp": 0.0536
+    },
+    {
+      "model": "szabo",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.628,
+      "pr_auc_target": 0.0265,
+      "pr_auc_sustained": 0.0463,
+      "grid_mean_pr_auc": 0.0494,
+      "precision_at_k": 0.0414,
+      "pr_auc_alive": 0.0166,
+      "spearman_log_cp": 0.0583
+    },
+    {
+      "model": "readiness_lr",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.6734,
+      "pr_auc_target": 0.0214,
+      "pr_auc_sustained": 0.0255,
+      "grid_mean_pr_auc": 0.0424,
+      "precision_at_k": 0.0296,
+      "pr_auc_alive": 0.0056,
+      "spearman_log_cp": 0.0522
+    },
+    {
+      "model": "lr",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.6655,
+      "pr_auc_target": 0.0415,
+      "pr_auc_sustained": 0.0536,
+      "grid_mean_pr_auc": 0.0643,
+      "precision_at_k": 0.0828,
+      "pr_auc_alive": 0.0004,
+      "spearman_log_cp": 0.0466
+    },
+    {
+      "model": "hgb",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.6927,
+      "pr_auc_target": 0.0378,
+      "pr_auc_sustained": 0.0187,
+      "grid_mean_pr_auc": 0.0279,
+      "precision_at_k": 0.0533,
+      "pr_auc_alive": 0.0005,
+      "spearman_log_cp": 0.0575
+    },
+    {
+      "model": "hgb_soft",
+      "n": 31447,
+      "n_pos": 169,
+      "base_rate": 0.0054,
+      "roc_auc": 0.6783,
+      "pr_auc_target": 0.0462,
+      "pr_auc_sustained": 0.021,
+      "grid_mean_pr_auc": 0.0289,
+      "precision_at_k": 0.0828,
+      "pr_auc_alive": 0.0006,
+      "spearman_log_cp": 0.0541
+    }
+  ],
+  "bootstrap": [
+    {
+      "model": "persistence",
+      "vs": "szabo",
+      "d_target_ap": 0.0063,
+      "t_lo": -0.0124,
+      "t_hi": 0.0255,
+      "p_better_target": 0.784,
+      "d_grid_ap": 0.0213,
+      "lo": -0.0191,
+      "hi": 0.0699,
+      "p_better": 0.818
+    },
+    {
+      "model": "readiness_lr",
+      "vs": "szabo",
+      "d_target_ap": -0.0114,
+      "t_lo": -0.0581,
+      "t_hi": 0.0244,
+      "p_better_target": 0.294,
+      "d_grid_ap": -0.0192,
+      "lo": -0.1084,
+      "hi": 0.0826,
+      "p_better": 0.316
+    },
+    {
+      "model": "lr",
+      "vs": "szabo",
+      "d_target_ap": 0.0129,
+      "t_lo": -0.0382,
+      "t_hi": 0.0611,
+      "p_better_target": 0.728,
+      "d_grid_ap": 0.0148,
+      "lo": -0.0796,
+      "hi": 0.1331,
+      "p_better": 0.596
+    },
+    {
+      "model": "hgb",
+      "vs": "szabo",
+      "d_target_ap": 0.0057,
+      "t_lo": -0.044,
+      "t_hi": 0.0469,
+      "p_better_target": 0.644,
+      "d_grid_ap": -0.0285,
+      "lo": -0.1053,
+      "hi": 0.0534,
+      "p_better": 0.202
+    },
+    {
+      "model": "hgb_soft",
+      "vs": "szabo",
+      "d_target_ap": 0.0156,
+      "t_lo": -0.0381,
+      "t_hi": 0.0631,
+      "p_better_target": 0.756,
+      "d_grid_ap": -0.0297,
+      "lo": -0.1051,
+      "hi": 0.0559,
+      "p_better": 0.182
+    }
+  ],
+  "top_importance": [
+    {
+      "feature": "log_owner_fleet",
+      "importance": 0.0828
+    },
+    {
+      "feature": "early_cp",
+      "importance": 0.0639
+    },
+    {
+      "feature": "early_payers",
+      "importance": 0.0519
+    },
+    {
+      "feature": "is_base",
+      "importance": 0.0508
+    },
+    {
+      "feature": "log_operator_agents",
+      "importance": 0.0451
+    },
+    {
+      "feature": "log_early_usd",
+      "importance": 0.025
+    },
+    {
+      "feature": "has_uri",
+      "importance": 0.0219
+    },
+    {
+      "feature": "log_desc_len",
+      "importance": 0.018
+    },
+    {
+      "feature": "early_fb_clients",
+      "importance": 0.0174
+    },
+    {
+      "feature": "log_cohort_regs",
+      "importance": 0.0161
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Predicting sustained DApp success from early months
 
 **Data:** `dapp_data_v2/` (panel 2020-01 → 2025-12), `dapp_data_v2/dapp_v2.duckdb` (wallet-level), DeFiLlama Ethereum TVL history, AWS public Ethereum token transfers  
-**Code:** `model/labels.py`, `features.py`, `wallet_features.py`, `user_history_features.py`, `dapp_tvl/fetch_tvl.py`, `token_incentives/`, `panel_forecast.py`, `robust_eval.py`, `iterations.py`, `final_model.py` (+ v1: `baselines.py`, `train_eval.py`, `predict.py`)  
+**Code:** `model/labels.py`, `features.py`, `wallet_features.py`, `user_history_features.py`, `dapp_tvl/fetch_tvl.py`, `token_incentives/`, `market_trend/`, `news_sentiment/`, `panel_forecast.py`, `robust_eval.py`, `iterations.py`, `final_model.py` (+ v1: `baselines.py`, `train_eval.py`, `predict.py`)  
 **Reproduce:** `.\.venv\Scripts\python model\run_all.py`  
 **Optional deps:** `pip install xgboost shap` (XGBoost / SHAP are used when installed)
 
@@ -70,6 +70,33 @@ At month 6, v2 caught 5 of 9 successes, and its success calls were right 56% of 
 - **At month 3:** only on the confident subset (91.5% on 71% of apps).
 
 The ceiling test below shows why. Even a model that could see months 3–5 would reach only about 91% with one feature. The remaining month-3 error comes from events after month 3, not from the choice of model.
+
+### Market trend and transformer sentiment (iteration 6): a tested extension
+
+We tested whether the state of the Ethereum market, or real news sentiment, adds signal. Every feature uses only data up to month k−1.
+
+**What was added**
+- **Market trend** (`market_trend/`): 3-month changes in ETH price, ecosystem wallets, Ethereum TVL (DeFiLlama) and the Fear & Greed index. They are combined into an up/down vote, plus an expanding-window logistic "outlook" score for the next 3 months.
+- **Transformer sentiment** (`news_sentiment/transformer_sentiment.py`): FinBERT (CryptoBERT is optional) scores 87,330 headlines.
+- **DApp article scraper** (`news_sentiment/scrape_dapp_articles.py`): 7,075 articles about 256 DApps, 4,061 of them with full text. It respects robots.txt and per-domain rate limits.
+- **New model variants:** HGB with market and/or sentiment features. Pooled forecasters take the market state at each origin month and are purged so no training target overlaps a validation month.
+
+**Results** (same folds and metric as above)
+
+| | Month 3 | Month 6 |
+|---|---|---|
+| Soft HGB + wallet features (reference) | 0.580 | 0.664 |
+| + market trend / + sentiment / + both | 0.587–0.601 | 0.665–0.675 |
+| Ridge forecaster with lags: without → with market state | 0.608 → **0.648** | 0.684 → 0.642 |
+| **Nested ensemble** | 0.597 → **0.617** | 0.717 → 0.717 |
+
+- **Month 6:** no change. No new variant enters the ensemble.
+- **Month 3:** the market-aware ridge forecaster is chosen in all four validation years. Against the v2 blend it gains +0.035 (95% CI −0.022 to +0.090). The same variant gets worse at month 6, so the month-3 gain may be noise.
+- **On 2024 launches (k=3 bands):** coverage rises from 71% to 77%, and confident accuracy goes from 91.5% to 90.9%. The two-stage policy covers 95% of apps, with 90.5% confident accuracy, and catches 7 of 9 successes (was 8 of 9).
+- **Why sentiment adds little:** only 90 of 396 DApps have any press coverage in their first 3 months.
+- **Why market direction adds little:** the outlook score's backtest hit rate is 33%, below the 55% from always guessing the majority direction. The month-3 benefit comes from conditioning the forecaster on the current market state, not from predicting where the market goes next.
+
+The headline v3 numbers (month 6: ROC-AUC 0.931, grid PR-AUC 0.717) still stand. `tables/` now holds this run, with month-3 production members panel ridge with lags + market, panel AR, panel HGB with lags + market, and Szabo–Huberman. The original v3 iteration tables are kept as `tables/iterations*_v3_backup.csv`. In the earliest fold the purge leaves fewer than 300 training rows, so there the purged variants fall back to persistence (`MIN_PURGED_ROWS` in `iterations.py`).
 
 ---
 

@@ -248,8 +248,18 @@ def purged_panel_model(factory):
         cutoff = pd.Timestamp(pd.to_datetime(va["launch_month"]).min()) + pd.DateOffset(months=k - 1)
         tgt_end = pd.to_datetime(rows["month"]) + pd.to_timedelta(31 * h_hi, unit="D")
         keep = ~rows["slug"].isin(set(tr["slug"])) | (tgt_end < cutoff)
+        n_train = int((rows["slug"].isin(set(tr["slug"])) & keep & rows["target"].notna()).sum())
+        if n_train < MIN_PURGED_ROWS:
+            # too little history before the cutoff (early folds): persistence forecast
+            mu = va["log_last_wallets"].values.astype(float)
+            out = gaussian_cells(mu, np.full(len(mu), 1.0), va["window_max_wallets"].values)
+            out["mu"] = mu
+            return out
         return inner(tr, va, {**ctx, "rows": rows[keep]})
     return fn
+
+
+MIN_PURGED_ROWS = 300
 
 
 def panel_ar(tr, va, ctx):

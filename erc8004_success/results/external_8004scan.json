@@ -1,0 +1,11 @@
+{
+  "n_fetched": 589,
+  "auc_8004scan_score_for_y_sustained": 0.6778288329570485,
+  "auc_8004scan_score_for_y_sustained_alive": 0.8698585703226455,
+  "auc_8004scan_score_for_y_retained": 0.6986138247518536,
+  "spearman_score_vs_label_cp": 0.395100606807129,
+  "y_sustained_rate_in_8004scan_top_decile": 0.005260394745256795,
+  "y_sustained_rate_elsewhere": 0.0012140472787149127,
+  "y_retained_rate_in_8004scan_top_decile": 0.02045709067599865,
+  "y_retained_rate_elsewhere": 0.0037230783213923987
+}
