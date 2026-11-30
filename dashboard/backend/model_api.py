@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Path as PathParam, Query
 
 DATA = Path(os.environ.get("MODEL_DATA", Path(__file__).resolve().parent / "model_data"))
 router = APIRouter(prefix="/api", tags=["model"])
@@ -61,9 +61,9 @@ def model_summary():
 
 @router.get("/model/predictions")
 def model_predictions(
-    test_year: int | None = Query(None, description="Launch year, 2021–2024"),
-    category: str | None = Query(None, description="DEX, DeFi, Infrastructure, NFT, Gaming, Social or Other"),
-    band: str | None = Query(None, description="Month-3 band: success, unsure or fail"),
+    test_year: int | None = Query(None, description="Launch year, 2021–2024", examples=[2024]),
+    category: str | None = Query(None, description="DEX, DeFi, Infrastructure, NFT, Gaming, Social or Other", examples=["DeFi"]),
+    band: str | None = Query(None, description="Month-3 band: success, unsure or fail", examples=["success"]),
     success: int | None = Query(None, description="1 = was a success, 0 = was not"),
     limit: int = Query(500, ge=1, le=1000),
 ):
@@ -88,11 +88,11 @@ def model_forecast(limit: int = Query(200, ge=1, le=1000)):
 
 
 @router.get("/model/dapp/{slug}")
-def model_dapp(slug: str):
+def model_dapp(slug: str = PathParam(..., description="DApp slug, e.g. 1inch-swap (out of fold) or ekubo (2025 forecast). Find slugs in /api/model/predictions.", examples=["1inch-swap"])):
     """The model's calls for one DApp: out-of-fold with its outcome, or a 2025 forecast."""
     for name, kind in (("predictions.csv", "out_of_fold"), ("forecast_2025.csv", "forecast_2025")):
         df = _csv(name)
         hit = df[df.slug == slug]
         if len(hit):
             return {"kind": kind, **_records(hit)[0]}
-    raise HTTPException(404, f"no model call for {slug}: the model scores launches from 2021 on with 3+ months of data")
+    raise HTTPException(404, f"no model call for slug '{slug}'. Use a real slug from /api/model/predictions or /api/model/forecast (for example 1inch-swap or ekubo). The model scores launches from 2021 on with 3+ months of data.")
