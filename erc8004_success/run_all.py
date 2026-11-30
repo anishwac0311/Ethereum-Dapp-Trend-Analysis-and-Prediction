@@ -21,8 +21,9 @@ STEPS = [
     ("build", ["build_dataset.py"]),
     ("model", ["model.py"]),
     ("external", ["external_8004scan.py"]),
+    ("dashboard", ["../demo/script/build_agents.py"]),
 ]
-DAILY = {"registry", "files", "probe", "build"}
+DAILY = {"registry", "files", "probe", "build", "dashboard"}
 
 
 def main() -> None:

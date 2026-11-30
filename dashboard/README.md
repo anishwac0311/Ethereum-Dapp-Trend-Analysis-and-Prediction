@@ -1,6 +1,6 @@
 # Backend APIs and dataset explorer
 
-`backend/` is the FastAPI app that serves the whole deliverable: the dashboard site (`demo/site`) at `/`, this React dataset explorer at `/explorer/`, the data APIs over the curated CSVs (`/api/...`), the model APIs (`/api/model/...`, `backend/model_api.py`) and API docs at `/docs`. To deploy it, see [../DEPLOY.md](../DEPLOY.md).
+`backend/` is the FastAPI app that serves the whole deliverable: the dashboard site (`demo/site`) at `/`, this React dataset explorer at `/explorer/`, the data APIs over the curated CSVs (`/api/...`), the model APIs (`/api/model/...`, `backend/model_api.py`), the ERC-8004 agent APIs (`/api/agents/...`, `backend/agents_api.py`, data from `demo/script/build_agents.py`) and API docs at `/docs`. To deploy it, see [../DEPLOY.md](../DEPLOY.md).
 
 `frontend/` is the dataset explorer comparing **v1** (`dapp_data/`) and **v2** (`dapp_data_v2/`). Build it for the backend with `npm run build:explorer` (base path `/explorer/`). For development, `npm run dev` serves it on :5173 with /api proxied to :8000.
 

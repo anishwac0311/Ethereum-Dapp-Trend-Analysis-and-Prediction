@@ -39,6 +39,7 @@ try:
     from pipeline_status import parse_run_log
     from watcher import WATCHER
     from model_api import router as model_router
+    from agents_api import router as agents_router
 except ImportError:
     from .dictionary import (
         COLUMN_DESCRIPTIONS,
@@ -54,6 +55,7 @@ except ImportError:
     from .pipeline_status import parse_run_log
     from .watcher import WATCHER
     from .model_api import router as model_router
+    from .agents_api import router as agents_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -135,6 +137,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(model_router)
+app.include_router(agents_router)
 
 
 # ── meta / schema ──────────────────────────────────────────────────────────

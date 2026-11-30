@@ -1,6 +1,6 @@
 /* =====================================================================
-   Hubs and wayfinding. The site has seven places (Home, Explore, Questions,
-   Model, Play, Method, About). Explore and Play are hub pages: a card for each
+   Hubs and wayfinding. The site has eight places (Home, Explore, Questions,
+   Model, Agents, Play, Method, About). Explore and Play are hub pages: a card for each
    page inside them. SITE is the one map behind the nav, the hubs, Home's
    "Find your way" and the Guide sheet, so they never disagree.
    ===================================================================== */
@@ -23,6 +23,7 @@ const XI = {
   walk:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><circle cx="26" cy="16" r="2.5"/><path d="M8.5 16h5M18.5 16h5"/></g></svg>`,
   data:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="16" cy="8" rx="10" ry="3.5"/><path d="M6 8v16c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V8M6 16c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5"/></g></svg>`,
   questions:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 8h16M10 13h16M10 18h16M10 23h12"/></g><g fill="currentColor"><circle cx="5.5" cy="8" r="1.4"/><circle cx="5.5" cy="13" r="1.4"/><circle cx="5.5" cy="18" r="1.4"/><circle cx="5.5" cy="23" r="1.4"/></g></svg>`,
+  agents:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="18" height="14" rx="3"/><path d="M16 10V6M12 28v-4M20 28v-4M3 17h4M25 17h4"/></g><circle cx="12.5" cy="16.5" r="1.6" fill="currentColor"/><circle cx="19.5" cy="16.5" r="1.6" fill="#CF4500"/></svg>`,
   model:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 26h24"/><path d="M6 22 C 11 21, 13 12, 17 11" /><path d="M17 11 C 21 10, 24 8, 27 6" stroke-dasharray="2 3"/></g><circle cx="17" cy="11" r="2.2" fill="#CF4500"/></svg>`,
   versus:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="11" r="4"/><path d="M3 26c0-4 2.7-7 6-7s6 3 6 7"/><rect x="18" y="7" width="10" height="9" rx="2"/><path d="M21 11h.01M25 11h.01M20 26v-6h6v6"/></g></svg>`,
   game:`<svg class="h-ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="22" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="24" r="1.6"/><circle cx="26" cy="20" r="1.6"/><circle cx="8" cy="7" r="1.6"/></g><circle cx="22" cy="10" r="2.2" fill="#CF4500"/><circle cx="22" cy="10" r="5.5" fill="none" stroke="#CF4500" stroke-width="1.6"/></svg>`,
@@ -52,6 +53,11 @@ function xSite(){ const nD=XM.explore.dir.length, nG=XM.model.oof.length;
     ["versus","You vs the model",`Ten real DApps, names hidden. Call each one, then see what the model said.`,'data-x="go" data-v="versus"'],
     ["game","Spot the winners","Read two early numbers per dot and pick the DApps that lasted.",'data-go="game"'],
     ["booth","Today at the booth","Cards saved and top scores on this screen today.",'data-go="wall"']]},
+  {g:"agents", name:"Agents", step:"Beyond DApps", go:'data-x="go" data-v="agents"', line:"The same idea of success applied to ERC-8004 AI agents: which ones are really used?", items:[
+    ["agents","Registered is not used","From 107k registrations to the agents anyone uses.",'data-x="go" data-v="agents" data-a="funnel"'],
+    ["agents","Filtering fake use","The rules that drop rating rings, bots and wallet farms.",'data-x="go" data-v="agents" data-a="fake"'],
+    ["agents","Who succeeded","The agents with sustained, paid use.",'data-x="go" data-v="agents" data-a="who"'],
+    ["agents","Can day 30 tell?","The model on unseen months, and agents to watch.",'data-x="go" data-v="agents" data-a="predict"']]},
   {g:"method", name:"Method", step:"Check", go:'data-go="method"', line:"How success is measured, the signals we read, and how the data was narrowed.", items:[
     ["model","What counts as success","The rule, walked through on one example DApp.",'data-x="go" data-v="method" data-t="success"'],
     ["model","What we look at","The 33 early signals, in six groups.",'data-x="go" data-v="method" data-t="signals"'],

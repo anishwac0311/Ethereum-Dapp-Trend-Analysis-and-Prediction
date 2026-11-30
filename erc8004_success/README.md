@@ -104,6 +104,7 @@ agent's own operator, and the payer did not pay >= 50 wallets.
 | dedup + Sybil + labels + features | `build_dataset.py` (`dedup.py`, `sybil.py`, `labels.py`) | `results/agents_all.csv`, `dataset.csv`, `funnel.csv`, `top_clients.csv`, `summary.json` |
 | model | `model.py` | `results/model_eval.csv`, `model_bootstrap.csv`, `drivers.csv`, `permutation_importance.csv`, `predictions_young.csv` |
 | external check | `external_8004scan.py` | `results/external_8004scan.{csv,json}` |
+| dashboard | `../demo/script/build_agents.py` | `demo/site/data_agents.js` (the Agents page) and `dashboard/backend/agent_data/agents.json` (`/api/agents/*`) |
 
 ```
 python erc8004_success/run_all.py                # everything (first run: hours, mostly payments)
