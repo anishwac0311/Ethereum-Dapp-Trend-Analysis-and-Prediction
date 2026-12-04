@@ -1,0 +1,766 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.75in, bottom=0.5in, left=0.75in, right=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[numbers]{natbib}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\makeatletter
+\let\oldsubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\oldsubsection}
+\let\oldsubsubsection\subsubsection
+\renewcommand{\subsubsection}{\FloatBarrier\oldsubsubsection}
+\makeatother
+
+\hypersetup{colorlinks=true, urlcolor=blue!60!black, citecolor=blue!60!black}
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+% figures are drawn at print size by report/figures/make_figs.py
+\graphicspath{{../figures/}}
+
+\title{\textbf{Which Ethereum DApps Last?\\
+Trend Analysis and Popularity Prediction from Early On-Chain Activity}}
+% TODO: add the remaining student IDs (rubric: Name -- StudentID, UCI email)
+\author{
+    \begin{tabular}{lll}
+    Anishwar Chakraborty & [ID] & \href{mailto:anishwac@uci.edu}{anishwac@uci.edu} \\
+    Austin Lee           & [ID] & \href{mailto:austisl5@uci.edu}{austisl5@uci.edu} \\
+    Ting-Yu Kao          & [ID] & \href{mailto:tingyuk@uci.edu}{tingyuk@uci.edu} \\
+    William Chen         & 36157392 & \href{mailto:willc23@uci.edu}{willc23@uci.edu} \\
+    Ved Mistry           & [ID] & \href{mailto:vrmistry@uci.edu}{vrmistry@uci.edu} \\
+    Victor Wu            & [ID] & \href{mailto:victorjw@uci.edu}{victorjw@uci.edu} \\
+    \end{tabular}\\[6pt]
+    \textit{Master of Data Science, University of California, Irvine}\\
+    Advisor: Prof.\ Faisal Nawab\\[2pt]
+    \small GitHub: \href{https://github.com/anishwac0311/Ethereum-Dapp-Trend-Analysis-and-Prediction}{github.com/anishwac0311/Ethereum-Dapp-Trend-Analysis-and-Prediction}\\
+    Dashboard: \href{https://ethereum-dapp-trends.vercel.app}{ethereum-dapp-trends.vercel.app}\\[4pt]
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+% -------------------------------------------------------
+\begin{abstract}
+Most decentralized applications (DApps) on Ethereum that attract users early do
+not keep them: of the 170 that reached 1,000 monthly wallets, 68\% peaked around
+month three and kept about 6\% of that peak. We ask whether an application's first
+three or six months on chain predict whether it still has users a year later.
+Attributing 544,296 contracts to their applications, we build a monthly usage
+panel for 512 applications launched in 2020--24, describe the market, predict
+success, and test the approach on ERC-8004 AI agents.
+
+Early size is the strongest
+predictor under every model: at month three no model beats last month's wallet
+count by more than noise, though likely failures can be identified reliably. At
+month six a nested ensemble reaches a PR-AUC of 0.72 (random: 0.16), and its
+confident calls on unseen 2024 launches are correct 94.6\% of the time. Off-chain
+data adds little beyond press before launch, and the weight on early size fell
+from 33\% to 19\% after the Terra collapse.
+\end{abstract}
+
+% -------------------------------------------------------
+\section{Introduction and Problem Statement}
+
+Ethereum's public ledger lets an application's history be followed wallet by
+wallet, and most histories are short. Of 622 applications with on-chain activity,
+383 never gained a user base, 129 declined slowly, 65 rose and faded, and only 25
+kept growing. Developers deciding whether to continue a project, investors
+deciding whom to fund and users deciding where to commit assets must all judge an
+application long before its first year is over.
+
+Early size alone is an unreliable
+guide: Across and Vector Reserve both averaged about 2,070 wallets a month in
+their first three months, yet a year later Across had 26,408 and Vector Reserve 67. The question is whether
+anything else in the early record separates such cases, and how much can be said
+at month three rather than month six.
+
+The project brief set two goals: to characterize how the Ethereum DApp ecosystem
+grows and declines, and to determine whether early blockchain activity predicts
+which applications become popular. We define the prediction problem as follows.
+Given an application's on-chain activity in its first $k$ months ($k = 3$ or $6$),
+predict whether in months 10 to 12 after launch it still averages at least 1,000
+active wallets a month and retains a quarter of its early peak. The task is a
+rare-event binary classification on short histories, evaluated only on launch
+years later than those used for training.
+
+Our main results are that early size is the strongest single predictor; that a
+nested ensemble is reliable at month six but at month three can only screen out
+likely failures; that most outcomes are decided after month three, which limits any
+month-three model; and that the same definition of success transfers to ERC-8004
+AI agents, where early paying users play the role early wallets play for
+applications.
+
+% -------------------------------------------------------
+\section{Related Work}
+
+Six lines of prior work shaped the design. Szabo and Huberman \cite{szabo2010}
+showed that early popularity predicts the later popularity of online content;
+last month's wallet count is our corresponding baseline. Wu et al.\ \cite{wu2019}
+found DApp usage to be heavily long-tailed, so successes are rare and we score
+models on precision-oriented ranking (PR-AUC) rather than accuracy. B\"artl
+\cite{bartl2023} documented the decline of DeFi activity after mid-2021, which led us
+to split data by launch year and include market conditions at launch. Arvanitou et
+al.\ \cite{arvanitou2024} linked application category to user numbers, though only
+as a weak signal, so category enters as one context feature among many.
+
+Two methodological strands also informed the models. Survival
+analysis \cite{cox1972} suggested a Cox model as a comparison for time to decline.
+Finally, time-series classifiers such as MiniRocket \cite{dempster2021} need longer
+histories than the one to six months available at prediction time, which led us
+to pool histories across applications. We found no earlier study that predicts
+DApp persistence from the first months of on-chain activity under a time-split
+evaluation.
+
+% -------------------------------------------------------
+\section{Data Sets}
+\label{sec:data}
+
+We use two data sets: a monthly usage panel built from raw Ethereum transactions,
+and a news corpus linked to the same applications.
+
+\subsection{Sources and Attribution}
+
+Applications come from the DeFiLlama protocol registry \cite{defillama} and
+transactions from the AWS Public Blockchain Data copy of Ethereum mainnet
+\cite{awschain}, stored as Parquet files. The main difficulty is attribution:
+deciding which of 544,296 contracts belong to which application. We start from
+curated seed contracts, add the contracts they deploy, assign each link a
+confidence tier, and drop shared contracts such as WETH and USDC. About 11 GB of
+chain data yield 130 million wallet-month rows, which are queried in place and
+aggregated to one row per application per month. Table~\ref{tab:funnel} shows how
+the 1,816 registry applications reduce to the 512 used for modeling.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rl}
+\toprule
+Apps & Step \\
+\midrule
+1{,}816 & listed in the DeFiLlama registry \\
+676     & contracts mapped with confidence (544{,}296 contracts) \\
+622     & any on-chain activity \\
+547     & old enough for a twelve-month outcome \\
+512     & launched 2020--24 and used for modeling \\
+\bottomrule
+\end{tabular}
+\caption{From registry to modeled applications.}
+\label{tab:funnel}
+\end{table}
+
+\subsection{Size, Dimensionality and Feature Types}
+
+The resulting panel has 24,297 application-month rows for 622 applications from
+January 2020 to December 2025, with 36 columns: identifiers and category, monthly
+counts (active, new and returning wallets, transactions), continuous measures (gas
+used, fees, ETH value, total value locked), ratios (retention, growth, top-ten
+wallet share, shares of category and ecosystem activity), and static attributes
+(token, number of contracts, contract age). DeFi accounts for 57\% of rows, DEX
+15\%, Infrastructure 10\%, and NFT, Gaming, Social and Other the rest.
+
+Usage is
+measured as active wallets, distinct wallets calling an application's own
+contracts in a month with bot-like heavy wallets removed, rather than token price
+or total value locked, which can move with little use and do not exist for
+applications without a token.
+
+The second data set is a news corpus of 87,330 articles from Cointelegraph, The
+Block and the Ethereum Foundation blog (2019--25), of which 7,075 mentions link to
+specific applications, rising from 79 in 2019 to 1,706 in 2023.
+
+\subsection{Data Quality: Imbalance, Missingness and Bias}
+
+\paragraph{Imbalance.} Under the main success rule 85 of 512 applications
+succeed (16.6\%), and the modeling set used for evaluation holds 63 successes in
+396 launches. Always predicting failure is therefore 84\% accurate, which shapes
+the choice of metric in Section~\ref{sec:eval}.
+
+\paragraph{Missingness.} Month-on-month quantities such as retention, growth and
+top-ten share are missing for about a third of rows, almost entirely because they
+are undefined in an application's first month or in months with no activity; they
+are left missing rather than imputed. Contract age is missing for 9\% of rows and
+total value locked for 1.5\%.
+
+\paragraph{Bias.} A wallet is not a person, and one user may hold several. Each
+protocol version, such as Uniswap v2 and v3, counts as a separate application. The
+data cover Ethereum mainnet only, and about 1,140 registry applications were lost
+to attribution, so the panel over-represents applications with identifiable
+contracts.
+
+\subsection{Exploratory Analysis}
+\label{sec:describe}
+
+The brief poses six descriptive questions; Table~\ref{tab:six} summarizes the
+answers.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+Question & Answer & Measure \\
+\midrule
+Q1 Which categories grow?   & DEX               & the only clearly growing category \\
+Q2 Who lasts?               & 68\%              & of breakout apps flash and fade \\
+Q3 How concentrated?        & 70--80\%          & of wallets go to the top ten apps \\
+Q4 How fast do apps grow?   & 1 vs.\ 2 months   & to 1,000 wallets, flash vs.\ lasting \\
+Q5 Do users return?         & 17\% $\to$ 3\%    & of wallets return after one month, one year \\
+Q6 What precedes take-off?  & 46--50\%          & monthly retention of lasting apps \\
+\bottomrule
+\end{tabular}
+\caption{The six descriptive questions of the brief.}
+\label{tab:six}
+\end{table}
+
+\paragraph{Activity is concentrated, increasingly in decentralized exchanges.}
+Exchanges are the only clearly growing category, while Infrastructure peaked in
+2023 and lost 42\% of its wallets in 2025. The top ten applications hold 70 to
+80\% of wallets in every month since 2022, and half of all applications average
+under ten wallets, so early size is informative before any model is fitted.
+
+\paragraph{Most breakouts fade, and early speed does not indicate persistence.}
+Of the 170 applications that reached 1,000 wallets, 115 peak near month three and
+keep about 6\% of that peak by month 23 (Figure~\ref{fig:flash}); the other 55 are
+still growing. The fading group reaches 1,000 wallets sooner, in one month
+against two.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig_flash_fade}
+    \caption{Median wallets by month since launch, as a share of each
+    application's own peak, for the 170 applications that reached 1,000 wallets.}
+    \label{fig:flash}
+\end{figure}
+
+\paragraph{Users rarely return, and lasting applications retain more of them.}
+Only 17\% of wallets return the next month and about 3\% a year later. Near 10,000
+cumulative wallets, lasting applications keep 46 to 50\% of users month to month,
+against 28 to 44\% for those that later fade.
+
+% -------------------------------------------------------
+\section{Technical Approach}
+\label{sec:methods}
+
+The approach has four parts: a definition of success, features computed from the
+first months, a set of models combined into one calibrated ensemble, and the code
+that ties them together.
+
+\subsection{Defining Success}
+
+An application succeeds if it averages at least 1,000 wallets a month in months
+10 to 12 and keeps at least a quarter of its peak from the first three months. The
+rule is judged after the observed window because an earlier label, ever reaching
+10,000 wallets, scored above 0.9 by letting the model see the peak. Because a
+single cutoff flips labels for applications near the line, every model is
+evaluated on 15 related rules (Figure~\ref{fig:grid}), and classifiers train on a
+soft label that rises gradually across the threshold.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.47\textwidth]{fig_success_grid}
+    \caption{The 15 success rules used for evaluation; dark marks the main rule.}
+    \label{fig:grid}
+\end{figure}
+
+\subsection{Feature Engineering}
+
+All 47 features come from an application's first three or six months
+(Table~\ref{tab:features}). On-chain features cover size (wallets, transactions,
+gas consumption and fees), movement (growth and distance below the peak),
+stickiness (returning and new wallets), concentration and context (category,
+market at launch, token). News articles are scored for tone and market impact by
+deterministic lexicon rules, so the historical features can be reproduced exactly,
+and articles about the same event are merged; only articles published before the
+prediction date are used. The resulting market-tone score tracks ETH returns
+($r = 0.36$).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrl}
+\toprule
+Source & $n$ & Contents \\
+\midrule
+On-chain      & 27 & size, movement, stickiness, concentration, context \\
+News          & 16 & market tone (9), ETH price (3), application press (4) \\
+Project flags & 4  & audits, open source, verified contract, governance \\
+\bottomrule
+\end{tabular}
+\caption{The 47 features, all computed from the first three or six months.}
+\label{tab:features}
+\end{table}
+
+\subsection{Models}
+
+\emph{Classifiers}, mostly gradient-boosted trees on soft labels, estimate the
+probability of success directly. \emph{Forecasters} predict wallets in months 10
+to 12 and convert the forecast into a probability of meeting the rule; because
+each application has only one to six monthly points, too few for ARIMA or GARCH,
+the forecaster pools more than 10,000 sliding windows across applications.
+
+The final model, v3 (Figure~\ref{fig:pipeline}), selects from 35 candidates the
+four with the best PR-AUC, at least one of each family, choosing members for each
+test year from the other years only. It averages their log-odds, applies Platt
+scaling \cite{platt1999}, and maps the probability to \emph{likely fail} (at least
+95\% fail), \emph{likely success} (at least 80\% succeed) or \emph{not sure}, with
+both thresholds fixed on 2021--23 launches.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{fig_pipeline}
+    \caption{Structure of the final model.}
+    \label{fig:pipeline}
+\end{figure}
+
+\subsection{Software and Codebase}
+
+The repository is organized by stage (Table~\ref{tab:code}), with each stage
+runnable from the command line and writing its outputs as CSV or JSON files that
+the next stage reads.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.64\textwidth}}
+\toprule
+Component & Role \\
+\midrule
+\texttt{build\_dapp\_dataset\_v2.py}, \texttt{build\_dapp\_dataset\_s3.py} & Pull the registry, map contracts to applications and aggregate AWS Parquet data into \texttt{dapp\_data\_v2/} \\
+\texttt{eda/} & Six numbered scripts for data quality, ecosystem evolution, lifecycle clustering, adoption and retention \\
+\texttt{model/labels.py}, \texttt{features.py} & Success rules, soft labels and the 27 on-chain features \\
+\texttt{model/news\_sentiment/} & Article collection, rule-based scoring, event de-duplication and news features \\
+\texttt{model/iterations.py}, \texttt{robust\_eval.py}, \texttt{final\_model.py} & Candidate models, expanding-window evaluation over 15 rules, the nested ensemble and confidence bands \\
+\texttt{erc8004\_success/} & Agent registry collection, Sybil filters, payments and the agent model \\
+\texttt{demo/}, \texttt{dashboard/} & Static dashboard, FastAPI data and model APIs, React dataset explorer, Docker packaging \\
+\bottomrule
+\end{tabular}
+\caption{Main components of the codebase.}
+\label{tab:code}
+\end{table}
+
+The analysis uses Python with pandas and NumPy for data handling, DuckDB
+\cite{duckdb} to query the AWS Parquet files in place, scikit-learn
+\cite{sklearn} for gradient-boosted trees, random forests and logistic models,
+lifelines for survival models, PyTorch with Hugging Face transformers for the
+FinBERT and CryptoBERT sentiment models used as a check on the rule-based news
+scores, and matplotlib for figures. The dashboard uses FastAPI and React and ships with the
+90 MB curated data set as one Docker image.
+
+Three design decisions shaped the code. Every feature is computed from a window
+that ends at the prediction date, and labels are computed separately, so leakage
+can be checked by deleting future rows and confirming the features do not change.
+News scoring is rule-based rather than model-based so that historical features
+are deterministic. Evaluation is shared by all candidates, so every model in
+Section~\ref{sec:eval} is scored the same way. The main frustrations were
+attribution, where shared contracts silently inflate counts, and the cost of
+scanning chain data, which moving queries to DuckDB on Parquet resolved.
+
+% -------------------------------------------------------
+\section{Evaluation and Experiments}
+\label{sec:eval}
+
+\subsection{Setup and Metrics}
+
+Each launch year from 2021 to 2024 is predicted from earlier years only
+(Figure~\ref{fig:folds}), with versions of one protocol kept on the same side of
+every split, so that no model is scored on applications older than those it
+learned from.
+
+Four metrics are reported. \emph{PR-AUC}, the area under the
+precision--recall curve, measures how well successes are ranked above failures
+when successes are rare; a random ranking scores the base rate, about 0.16.
+\emph{ROC-AUC} is the probability that a randomly chosen success is ranked above a
+randomly chosen failure. The \emph{Brier score} is the mean squared error of the
+predicted probabilities. \emph{Accuracy} is reported only for comparison with
+always predicting failure, which is 84\% accurate.
+
+PR-AUC is averaged over the 15 success rules, differences between models are
+tested with a paired bootstrap, and every model is compared with the
+Szabo--Huberman baseline. Under this design our first model fell from 0.65 on a
+single holdout to 0.55, which showed that the earlier split had been favorable.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig_test_folds}
+    \caption{Expanding-window evaluation: each round trains on earlier launch
+    years and tests on the next.}
+    \label{fig:folds}
+\end{figure}
+
+With 396 launches and 63 successes, and 9 successes among the 100 launches of
+2024, differences of a few hundredths are within noise: v3 beats its predecessor
+at month six by 0.031 (bootstrap interval $-0.018$ to $+0.079$). We read results
+for direction and large gaps, and as associations, not causes.
+\label{sec:scope}
+
+\subsection{Comparison with the Baseline}
+\label{sec:predict}
+
+\paragraph{At month three, no model clearly outperforms early size.}
+Last month's wallets score 0.61, the pooled forecaster 0.63 and the ensemble 0.60
+(Table~\ref{tab:scores}), all within noise.
+
+\paragraph{At month six, the ensemble is the best model chosen without the test years.}
+The ensemble reaches a PR-AUC of 0.72 and a ROC-AUC of 0.93, and is correct for
+90.9\% of applications against 84\% for always predicting failure. The boosted
+forecaster scores 0.74, but singling it out uses the test years; choosing ensemble
+members that way gives 0.76, against 0.72 when chosen blind.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model & Month 3 & Month 6 \\
+\midrule
+Early size only (Szabo--Huberman)  & 0.61 & 0.64 \\
+First model, boosted trees         & 0.55 & 0.70 \\
+Pooled forecaster                  & \textbf{0.63} & 0.66 \\
+Boosted forecaster                 & 0.59 & \textbf{0.74} \\
+v3 nested ensemble (final)         & 0.60 & 0.72 \\
+\bottomrule
+\end{tabular}
+\caption{PR-AUC averaged over the 15 success rules (396 launches, 63
+successes). A random ranking scores 0.16.}
+\label{tab:scores}
+\end{table}
+
+\subsection{Out-of-Sample Calls on 2024 Launches}
+
+With thresholds fixed on 2021--23, the month-three model calls 71\% of the 100
+launches of 2024, with ``likely fail'' calls correct 98\% of the time, but finds
+only four of nine successes (Table~\ref{tab:twostage}, Figure~\ref{fig:bands3}).
+At month six it makes 93 confident calls, 94.6\% correct, and finds eight of nine
+(Figure~\ref{fig:bands6}). Acting on confident month-three calls and re-scoring the
+rest at month six decides 95\% of applications and still finds eight of nine.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{fig_bands_m3}
+        \caption{Calibrated probability of success at month 3 for each launch,
+        by outcome, with the two fixed thresholds.}
+        \label{fig:bands3}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{fig_bands_m6}
+        \caption{The same launches at month 6. Most move out of the middle
+        band.}
+        \label{fig:bands6}
+    \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Policy & Apps called & Calls correct & Successes found \\
+\midrule
+Always predict failure             & 100\% & 91\%   & 0 of 9 \\
+Month 3 only                       & 71\%  & 92\%   & 4 of 9 \\
+Month 6 only                       & 93\%  & 94.6\% & 8 of 9 \\
+Month 3, then month 6 if not sure  & 95\%  & 92\%   & 8 of 9 \\
+\bottomrule
+\end{tabular}
+\caption{Calls on the 2024 launches (100 applications, 9 successes).}
+\label{tab:twostage}
+\end{table}
+
+\subsection{Ablations}
+\label{sec:limit}
+
+Pooling, market-aware forecasting and soft labels added 0.08, 0.04 and 0.03 at
+month three, and nested ensembling 0.02 at month six (Table~\ref{tab:journey}).
+Each additional data source changed the score by 0.02 or less, and deep learning
+(N-HiTS \cite{challu2023}, DeepAR \cite{salinas2020}, DeepSurv \cite{katzman2018})
+did not beat boosted trees. Changes to the learning method mattered more than
+additional data.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Change & $\Delta$ PR-AUC \\
+\midrule
+\multicolumn{2}{l}{\textit{Changes to method (kept)}} \\
+Pooled forecaster          & $+0.08$ \\
+Market-aware forecaster    & $+0.04$ \\
+Soft labels                & $+0.03$ \\
+Nested ensemble (month 6)  & $+0.02$ \\
+\midrule
+\multicolumn{2}{l}{\textit{Additional data (within noise)}} \\
+Wallet-level features, 130M rows    & $+0.01$ \\
+User history and brand              & $-0.01$ \\
+DeFiLlama TVL                       & $-0.01$ \\
+Token transfers, 24M                & $-0.02$ \\
+\bottomrule
+\end{tabular}
+\caption{Change in PR-AUC from each modification, at month 3 unless marked.}
+\label{tab:journey}
+\end{table}
+
+\subsection{Error Analysis: Why Month Three Is Hard}
+
+Most month-three errors are successes left in the ``not sure'' band
+(Figure~\ref{fig:bands3}). A logistic regression on log wallets alone scores 0.62
+on months 1 to 3, close to the best month-three model (0.63), but 0.77, 0.87 and
+0.91 on months 4--6, 6--8 and 8--10. Most outcomes are therefore decided after
+month three, by ended incentives, exploits, competitors and market shifts that
+the first three months cannot reveal.
+
+\subsection{Sensitivity to Market Conditions and Off-Chain Signals}
+\label{sec:carries}
+
+\paragraph{Off-chain information adds little, with one exception.}
+Audits, open-source code and governance votes show no association ($p > 0.3$), and
+news features change the score only within noise. Press before launch is the
+exception: the 74 of 537 applications covered before launch succeed 45\% of the
+time against 12\% ($p < 0.001$; Figure~\ref{fig:press}).
+
+\paragraph{The weight of early size depends on market conditions.}
+Fitting the same logistic model before Terra (May 2022), between Terra and Dencun
+(March 2024), and after Dencun, size's share of the weight falls from 33\% to 19\%
+after Terra while stickiness rises from 17\% to 33\%, and context rises from 21\%
+to 30\% after Dencun (Figure~\ref{fig:weights}). Splitting launches by market
+growth instead gives the same fall in size, 27\% to 19\% in slower markets.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth,height=1.6in,keepaspectratio]{fig_press}
+        \caption{Share of applications that succeed, with and without press
+        coverage before launch.}
+        \label{fig:press}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth,height=1.6in,keepaspectratio]{fig_weights}
+        \caption{Share of model weight by feature group across the Terra and
+        Dencun events.}
+        \label{fig:weights}
+    \end{minipage}
+\end{figure}
+
+\subsection{Extension to ERC-8004 AI Agents}
+\label{sec:agents}
+
+ERC-8004 \cite{erc8004} gives AI agents an on-chain identity and free public
+reviews on Ethereum and Base. We applied the same success definition to 107,265
+agents registered by July 2026, using genuine users for wallets, days 0--30 as the
+observation window and days 90--180 as the outcome.
+
+\paragraph{Most registered agents show no sign of use.}
+Fewer than a third publish a valid registration file and 1,292 respond when called
+(Figure~\ref{fig:agents}). Only 21\% of 724,885 reviews pass our filters for bulk
+raters, templates and rating rings; adding verified x402 payments raised the count
+of successful agents from 6 to 54 of 38,777 old enough to judge.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{fig_agents_funnel}
+    \caption{ERC-8004 agents from registration to use.}
+    \label{fig:agents}
+\end{figure}
+
+\paragraph{Early paying users are the strongest signal.}
+Agents with early paying users succeed 19 times as often, and those with any early
+genuine user 13 times (Table~\ref{tab:drivers}). A day-30 model reaches a PR-AUC
+of 0.046 against a 0.54\% base rate but does not yet beat counting early users;
+with 54 successes, these results are preliminary.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Trait & Relative rate \\
+\midrule
+Early paying users      & 19$\times$ \\
+Any early genuine user  & 13$\times$ \\
+Declares OASF skills    & 6.0$\times$ \\
+File hosted on IPFS     & 5.5$\times$ \\
+Offers MCP              & 4.7$\times$ \\
+Offers A2A              & 4.2$\times$ \\
+Updates its file early  & 3.8$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Success rate of agents with each trait, relative to agents without it.}
+\label{tab:drivers}
+\end{table}
+
+% -------------------------------------------------------
+\section{Team Member Participation}
+
+The work divided into off-chain features, modeling and evaluation, robustness
+analysis, deep learning benchmarks, retention modeling and the dashboard;
+Table~\ref{tab:team} gives the breakdown. Anishwar Chakraborty led the modeling and evaluation and the
+ERC-8004 extension; Ved Mistry co-built the news and off-chain features; Austin
+Lee and William Chen carried out the temporal robustness analysis; Victor Wu
+benchmarked the deep learning models; Ting-Yu Kao built the retention models; and
+William Chen and Anishwar Chakraborty developed and deployed the dashboard.
+
+% TODO: fill in the estimated percentages agreed by the team.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.2\textwidth}p{0.62\textwidth}r}
+\toprule
+Member & Main tasks & Share \\
+\midrule
+Anishwar Chakraborty & Evaluation design, pooled forecaster, additional features
+and model families, nested ensemble; news and off-chain features (with Ved Mistry);
+dashboard and deployment (with William Chen); ERC-8004 extension & [ ]\% \\
+Ved Mistry & News-sentiment pipeline and off-chain covariates (audits, open source,
+verification, governance) & [ ]\% \\
+Austin Lee & Temporal robustness analysis around Terra and Dencun, market-growth split & [ ]\% \\
+William Chen & Temporal robustness analysis (with Austin Lee); interactive dashboard
+and deployment & [ ]\% \\
+Victor Wu & Deep learning benchmarks: N-HiTS, DeepAR and DeepSurv & [ ]\% \\
+Ting-Yu Kao & User-retention models and additional engineered features & [ ]\% \\
+\bottomrule
+\end{tabular}
+\caption{Task breakdown and estimated share of the work.}
+\label{tab:team}
+\end{table}
+
+% -------------------------------------------------------
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+\paragraph{Insights.}
+The applications that last start large, launch into markets where size still
+signals quality, and keep users returning. Early size is the most reliable
+predictor at month three but supports confident calls mainly for failures; by
+month six a nested ensemble reaches 0.72 and its confident calls are 94.6\%
+correct. For AI agents, early paying users play the role early wallets play for
+applications.
+
+\paragraph{What was harder or more surprising than expected.}
+The largest errors were in evaluation, not modeling: a label that fell inside the
+observed window gave 0.9, and choosing ensemble members on test years gave 0.76
+instead of 0.72. Neither shows on a single train--test split. It was also
+surprising how little additional data helped: 130 million wallet-level rows, token
+transfers and 87,330 news articles each moved the score by no more than the noise,
+while changes to how the model learns, such as pooling short histories, mattered
+most.
+
+\paragraph{Limitations.}
+Data cover Ethereum mainnet only, and a wallet is not a person; each protocol
+version counts as a separate application. The 10,000-wallet reference in Q6 is
+chosen with hindsight. With 63 successes, small model differences are unresolved
+and all results are associations, not causes. About 1,140 registry applications
+were lost to attribution.
+
+\paragraph{Next steps and future work.}
+With more time we would add features from launch-time documents such as
+documentation and READMEs, retrain as more launches mature beyond 63 successes,
+and extend the panel to layer-2 networks, where much activity moved after Dencun.
+For agents, the next steps are tracing who funds reviewers, the strongest available
+signal of coordinated reviews, and building uptime histories. More broadly, the
+lessons are to judge success after the observed window, fix the evaluation before
+trusting gains, pool short series, choose ensemble members blind, and recognize
+when the data, not the model, limits accuracy.
+
+% -------------------------------------------------------
+\section*{Acknowledgments}
+
+We thank Prof.\ Faisal Nawab for guidance throughout the project.
+
+% -------------------------------------------------------
+{\footnotesize
+\setlength{\bibsep}{0pt plus 0.3ex}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{szabo2010}
+Szabo, G., \& Huberman, B.A. (2010).
+Predicting the popularity of online content.
+\textit{Communications of the ACM}, 53(8), 80--88.
+
+\bibitem{wu2019}
+Wu, K., Ma, Y., Huang, G., \& Liu, X. (2019).
+A first look at blockchain-based decentralized applications.
+\textit{arXiv preprint arXiv:1909.00939}.
+
+\bibitem{bartl2023}
+B\"artl, M. (2023).
+A statistical examination of utilization trends in decentralized applications.
+\textit{Frontiers in Blockchain}, 6, 1206330.
+
+\bibitem{arvanitou2024}
+Arvanitou, E.-M., Ampatzoglou, A., et al.\ (2024).
+What does matter in the success of a decentralized application? From idea to
+development.
+\textit{Information and Software Technology}, 169, 107414.
+
+\bibitem{cox1972}
+Cox, D.R. (1972).
+Regression models and life-tables.
+\textit{Journal of the Royal Statistical Society: Series B}, 34(2), 187--220.
+
+\bibitem{dempster2021}
+Dempster, A., Schmidt, D.F., \& Webb, G.I. (2021).
+MiniRocket: A very fast (almost) deterministic transform for time series
+classification.
+In \textit{Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery
+and Data Mining} (pp.\ 248--257).
+
+\bibitem{defillama}
+DefiLlama. Protocol registry.
+\url{https://defillama.com}.
+
+\bibitem{awschain}
+Amazon Web Services. AWS Public Blockchain Data.
+\url{https://registry.opendata.aws/aws-public-blockchain/}.
+
+\bibitem{platt1999}
+Platt, J. (1999).
+Probabilistic outputs for support vector machines and comparisons to regularized
+likelihood methods.
+In \textit{Advances in Large Margin Classifiers} (pp.\ 61--74). MIT Press.
+
+\bibitem{duckdb}
+Raasveldt, M., \& M\"uhleisen, H. (2019).
+DuckDB: An embeddable analytical database.
+In \textit{Proceedings of the 2019 International Conference on Management of
+Data (SIGMOD)} (pp.\ 1981--1984).
+
+\bibitem{sklearn}
+Pedregosa, F., et al.\ (2011).
+Scikit-learn: Machine learning in Python.
+\textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{challu2023}
+Challu, C., Olivares, K.G., Oreshkin, B.N., Garza, F., Mergenthaler-Canseco, M.,
+\& Dubrawski, A. (2023).
+N-HiTS: Neural hierarchical interpolation for time series forecasting.
+In \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, 37(6),
+6989--6997.
+
+\bibitem{salinas2020}
+Salinas, D., Flunkert, V., Gasthaus, J., \& Januschowski, T. (2020).
+DeepAR: Probabilistic forecasting with autoregressive recurrent networks.
+\textit{International Journal of Forecasting}, 36(3), 1181--1191.
+
+\bibitem{katzman2018}
+Katzman, J.L., Shaham, U., Cloninger, A., Bates, J., Jiang, T., \& Kluger, Y.
+(2018).
+DeepSurv: Personalized treatment recommender system using a Cox proportional
+hazards deep neural network.
+\textit{BMC Medical Research Methodology}, 18, 24.
+
+\bibitem{erc8004}
+De Rossi, M., Crapis, D., Ellis, J., \& Reppel, E. (2025).
+ERC-8004: Trustless Agents.
+\textit{Ethereum Improvement Proposals}.
+
+\end{thebibliography}
+}
+
+\end{document}
